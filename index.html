@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kebun Hafalanku</title>
+<meta name="theme-color" content="#9db79a"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kebun Hafalanku"><meta name="application-name" content="Kebun Hafalanku">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap">
+<style>
+:root{--bg:#fbf6e9;--card:#fffdf6;--sage:#9db79a;--sage-d:#5f7d5c;--pink:#f4c9d4;--lav:#d9cdf0;--yel:#f7e7a6;--ink:#3f4a3c;--mut:#7b8576;--ln:#e6dfc9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#262c24;--card:#303829;--ink:#f1ecd9;--mut:#b4bba9;--ln:#454e3f;--sage-d:#b4d0b0}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+#app{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+h1,h2,h3{margin:.2em 0}h1{font-size:26px}h2{font-size:21px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:14px;margin:12px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:54px;padding:10px 20px;border:0;border-radius:18px;background:var(--sage);color:#26371f;font:inherit;font-weight:700;cursor:pointer;margin:4px 3px}
+.btn.pink{background:var(--pink);color:#5a2c3a}.btn.lav{background:var(--lav);color:#3b2d5e}.btn.yel{background:var(--yel);color:#59490a}.btn.ghost{background:transparent;border:2px solid var(--ln);color:var(--ink)}.btn.big{width:100%;min-height:64px;font-size:20px}
+.btn.sel{outline:3px solid var(--sage-d)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.sp{justify-content:space-between}
+.kids{display:flex;gap:10px;overflow-x:auto;padding:4px 2px}
+.kid{font-size:34px;min-width:64px;height:64px;border-radius:50%;border:3px solid var(--ln);background:var(--card);cursor:pointer}
+.kid.on{border-color:var(--sage-d);background:var(--yel)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:var(--bg);border-radius:16px;padding:10px;text-align:center}.stat b{display:block;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.plot{background:#efe6cf;border-radius:16px;padding:4px;text-align:center;border:0;cursor:pointer;font:inherit;color:#4a4a3a}
+.plot svg{width:100%;height:auto}.plot small{display:block;font-size:12px;line-height:1.2}
+.sky{background:linear-gradient(#e3f0e8,#fbf6e9);border-radius:22px;padding:6px;text-align:center}
+.ar{font-family:"Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate;font-size:clamp(34px,9vw,46px);line-height:2.4;text-align:center;margin:10px 0;padding:18px 12px;background:#fbf1d6;color:#2e2a1c;border-radius:18px;border:1px solid #e6d9b0;overflow:visible}.an{display:inline-block;min-width:1.5em;margin-inline-start:.3em;font-size:.5em;color:#5f7d5c;border:2px solid #9db79a;border-radius:50%;line-height:1.5;padding:0 .15em;vertical-align:middle}
+.opt{display:block;width:100%;margin:8px 0;padding:10px;border-radius:16px;border:3px solid #e6d9b0;background:#fbf1d6;color:#2e2a1c;cursor:pointer;direction:rtl;text-align:center;font-family:"Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:clamp(26px,7vw,34px);line-height:2.2}.opt hr{border:0;border-top:1px dashed #d8c78f;margin:2px 0}.opt.good{border-color:#5f8f5a;background:#dff0d6}.opt.bad{border-color:#c9604a;background:#f8dcd4}.opt:disabled{opacity:1}
+.msg{background:var(--yel);color:#59490a;border-radius:16px;padding:12px;text-align:center;font-weight:700;margin:8px 0}
+.warn{background:#f8dcd4;color:#6b2b1f;border-radius:14px;padding:10px;margin:8px 0}
+.bar{height:14px;background:var(--ln);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sage-d)}
+input,select{font:inherit;padding:12px;border-radius:14px;border:2px solid var(--ln);background:var(--card);color:var(--ink);width:100%}
+.dots span{display:inline-block;font-size:22px;opacity:.3}.dots span.d{opacity:1}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--sage-d);color:#fff;padding:12px 20px;border-radius:30px;z-index:9;font-weight:700;animation:pop .5s}
+@keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}}
+.sway{animation:sw 3s ease-in-out infinite;transform-origin:50% 90%}@keyframes sw{50%{transform:rotate(3deg)}}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid var(--ln);text-align:left;font-size:15px}
+/* ===== Beranda responsif ===== */
+#app{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+#app[data-v="home"]{max-width:1240px}
+.home{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "kids" "prof" "stats" "garden" "menu";align-items:start}
+.home .card{margin:0}
+.h-head{grid-area:head;padding:10px 8px}.h-head h1{font-size:clamp(22px,6vw,30px);overflow-wrap:anywhere}.h-head .tag{color:var(--mut);font-size:clamp(12px,3.4vw,14px)}
+.h-kids{grid-area:kids;min-width:0}.h-kids .kids{padding:2px}
+.h-prof{grid-area:prof;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 14px;min-width:0}.h-prof .pe{font-size:44px;line-height:1}.h-prof h2{font-size:clamp(18px,5vw,24px);margin:0;overflow-wrap:anywhere}
+.h-stats{grid-area:stats;min-width:0}.h-stats .stat{background:var(--card);border:1px solid var(--ln)}.h-stats .stat{padding:8px 4px;font-size:13px;line-height:1.25}.h-stats .stat b{font-size:clamp(18px,5vw,24px)}
+.h-garden{grid-area:garden;padding:10px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.gscene svg{display:block;width:100%;height:auto;border-radius:16px}.gscene .sv-wide{display:none!important}
+.gfl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;align-content:start}.fl svg{display:block;width:100%;height:auto}.fl.more{display:none}
+.h-menu{grid-area:menu;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.hm{flex-direction:column;gap:4px;min-height:92px;margin:0;padding:10px 8px;font-size:clamp(15px,4.2vw,18px);line-height:1.2;text-align:center;white-space:normal;overflow-wrap:anywhere;min-width:0}
+.hm .mi{font-size:30px;line-height:1}.hm .ml{display:block}.nw{white-space:nowrap}
+.hm.full{grid-column:1/-1;flex-direction:row;gap:10px;min-height:72px;font-size:clamp(17px,4.6vw,20px)}.hm.full .mi{font-size:28px}
+/* >= 600px: HP besar / tablet potret */
+@media (min-width:600px){
+ .h-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .gscene .sv-tall{display:none!important}.gscene .sv-wide{display:block!important}
+ .gfl{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}.fl.more{display:block}
+ .h-menu{grid-template-columns:repeat(3,minmax(0,1fr))}.hm{min-height:96px}
+}
+/* >= 900px dan tinggi cukup: tablet landscape / layar lebar */
+@media (min-width:900px) and (min-height:521px){
+ .home{gap:14px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"head kids" "garden prof" "garden stats" "garden menu" "garden ."}
+ .h-head{text-align:left}.h-kids{justify-self:end;max-width:100%}
+ .h-garden{align-self:stretch;padding:14px}.gfl{flex:1;align-content:space-evenly}.gfl{grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:4px}
+ .h-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .h-prof{justify-content:flex-start}
+}
+@media (min-width:900px) and (min-height:521px) and (max-height:820px){.hm{min-height:68px;gap:2px}.hm .mi{font-size:24px}.hm.full{min-height:56px}.h-head{padding:6px 8px}.h-head h1{font-size:26px}.home{gap:10px}.h-prof{padding:6px 12px}.h-prof .pe{font-size:34px}}
+/* HP landscape: layar pendek */
+@media (orientation:landscape) and (max-height:520px){
+ #app{padding-top:8px;padding-bottom:20px}
+ .home{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"head kids" "prof menu" "stats menu" "garden menu"}
+ .h-head{padding:6px 8px;text-align:left}.h-head h1{font-size:20px}.h-head .tag{display:none}
+ .h-kids{justify-self:end;max-width:100%}.h-kids .kid{min-width:46px;height:46px;font-size:24px;border-width:2px}
+ .h-prof{padding:6px 10px;justify-content:flex-start;gap:8px}.h-prof .pe{font-size:30px}.h-prof h2{font-size:17px}
+ .h-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.h-stats .stat{font-size:11px;padding:5px 2px}.h-stats .stat b{font-size:16px}
+ .h-garden{padding:6px;gap:0}.gscene{display:none}.gfl{grid-template-columns:repeat(6,minmax(0,1fr))}.fl.more{display:none}
+ .h-menu{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-self:start}
+ .hm{min-height:62px;padding:6px 4px;font-size:13px}.hm .mi{font-size:22px}.hm.full{min-height:52px;font-size:15px}.hm.full .mi{font-size:22px}
+}
+@media (orientation:landscape) and (max-height:520px) and (min-width:900px){
+ .gfl{grid-template-columns:repeat(12,minmax(0,1fr))}.fl.more{display:none}
+ .hm{min-height:68px;font-size:14px}
+}
+@media (max-width:340px){.hm{font-size:14px}.hm .mi{font-size:26px}.h-stats .stat{font-size:12px}}
+@media (display-mode:standalone){body{overscroll-behavior-y:contain}}
+/* ===== Tombol & panduan pasang ===== */
+.pwa-card{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0;padding:12px 14px;border-radius:22px;border:1px solid #ecd3de;background:linear-gradient(135deg,#fbe4ec,#e9defa 60%,#f9f0cf);color:#46304a;min-width:0}
+.pwa-card .pe{font-size:38px;line-height:1}.pwa-card .pt{flex:1 1 170px;min-width:0}.pwa-card .pt b{display:block;font-size:clamp(16px,4.3vw,19px)}.pwa-card .pt span{display:block;font-size:13px;opacity:.85;line-height:1.3}
+.pwa-btn{flex:1 1 100%;min-height:56px;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:800;font-size:clamp(16px,4.4vw,19px);color:#3f2340;background:linear-gradient(135deg,#f6b8cd,#d4c2f2);box-shadow:0 6px 16px rgba(185,120,160,.35);cursor:pointer;animation:pwaP 2.8s ease-in-out infinite}
+.pwa-btn:active{transform:scale(.98)}
+@keyframes pwaP{0%,100%{box-shadow:0 6px 16px rgba(185,120,160,.30)}50%{box-shadow:0 6px 22px rgba(185,120,160,.55),0 0 0 6px rgba(246,184,205,.35)}}
+@media (prefers-reduced-motion:reduce){.pwa-btn{animation:none}}
+.home .pwa-card{margin:0}.h-pwa{grid-area:pwa}
+.home.has-pwa{grid-template-areas:"head" "kids" "pwa" "prof" "stats" "garden" "menu"}
+.pwa-ov{position:fixed;inset:0;z-index:60;background:rgba(45,58,42,.5);display:flex;align-items:flex-end;justify-content:center}
+.pwa-sheet{box-sizing:border-box;width:100%;max-width:560px;max-height:90vh;overflow:auto;background:#fffdf5;color:#33402f;border-radius:24px 24px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.pwa-step{display:flex;gap:12px;align-items:flex-start;padding:10px;margin:8px 0;border-radius:16px;background:#eef4ea;line-height:1.4}
+.pwa-step .n{flex:0 0 34px;height:34px;border-radius:50%;background:#9db79a;color:#1f3320;font-weight:800;display:flex;align-items:center;justify-content:center}
+@media (min-width:600px){.pwa-btn{flex:0 0 auto}.pwa-card .pt{flex:1 1 240px}.pwa-ov{align-items:center}.pwa-sheet{border-radius:24px;max-height:86vh}}
+@media (min-width:900px) and (min-height:521px){.home.has-pwa{grid-template-rows:auto auto auto auto auto 1fr;grid-template-areas:"head kids" "pwa pwa" "garden prof" "garden stats" "garden menu" "garden ."}}
+@media (orientation:landscape) and (max-height:520px){
+ .home.has-pwa{grid-template-areas:"head kids" "pwa pwa" "prof menu" "stats menu" "garden menu"}
+ .pwa-card{padding:6px 10px;gap:8px;flex-wrap:nowrap}.pwa-card .pe{font-size:26px}.pwa-card .pt span{display:none}.pwa-card .pt{flex:1 1 auto}.pwa-btn{flex:0 0 auto;min-height:44px;padding:6px 18px;font-size:15px}
+ .pwa-ov{align-items:center}.pwa-sheet{border-radius:20px;max-height:94vh}
+}
+</style></head><body><div id="app">Memuat kebun…</div>
+<script>
+const SU=[["An-Naba’",40],["An-Nazi’at",46],["’Abasa",42],["At-Takwir",29],["Al-Infitar",19],["Al-Mutaffifin",36],["Al-Insyiqaq",25],["Al-Buruj",22],["At-Tariq",17],["Al-A’la",19],["Al-Ghasyiyah",26],["Al-Fajr",30],["Al-Balad",20],["Asy-Syams",15],["Al-Lail",21],["Ad-Duha",11],["Asy-Syarh",8],["At-Tin",8],["Al-’Alaq",19],["Al-Qadr",5],["Al-Bayyinah",8],["Az-Zalzalah",8],["Al-’Adiyat",11],["Al-Qari’ah",11],["At-Takatsur",8],["Al-’Asr",3],["Al-Humazah",9],["Al-Fil",5],["Quraisy",4],["Al-Ma’un",7],["Al-Kausar",3],["Al-Kafirun",6],["An-Nasr",3],["Al-Lahab",5],["Al-Ikhlas",4],["Al-Falaq",5],["An-Nas",6]].map((s,i)=>({n:78+i,name:s[0],c:s[1]}));
+let acc=5673;SU.forEach(s=>{s.g=acc;acc+=s.c});
+const EMO=["🌸","🌻","🌷","🦋","🌼","🍀","🌺","🌹"],COL=[["#f4c9d4","#e79db3"],["#d9cdf0","#b39ddb"],["#f7e7a6","#e6c94f"],["#f9d5c4","#eaa386"],["#cfe6f2","#8fbfd9"]];
+const PAUSES=[3,5,7,10,15,0],REPS=[1,3,7,11,21];
+const CHEER=["Yuk, dengarkan dahulu.","Sekarang giliran kamu membaca.","MasyaAllah, semangat terus!","Ayo lanjutkan ayat berikutnya."];
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dayN=s=>Math.round(Date.parse(s+"T00:00:00Z")/864e5);
+let S={kids:[],pin:null,cur:null},view="home",P={},doc=null,saveT=null,dbOK=false,T={},TERR=null;
+/* ---------- penyimpanan ---------- */
+async function load(){
+ try{const u=await claude.use("user"),d=await claude.use("db");if(u&&d){const id=await u.id();doc=d.collection("data/users/"+id).doc("kebun");const s=await doc.get();dbOK=true;if(s.exists){S=s.data();return}}}catch(e){}
+ try{const l=localStorage.getItem("kebun");if(l)S=JSON.parse(l)}catch(e){}
+}
+function save(){clearTimeout(saveT);saveT=setTimeout(async()=>{try{localStorage.setItem("kebun",JSON.stringify(S))}catch(e){}if(doc)try{await doc.set(JSON.parse(JSON.stringify(S)))}catch(e){}},300)}
+const kid=()=>S.kids.find(k=>k.id===S.cur);
+const mk=(name,emo)=>({id:"k"+Date.now()+Math.floor(Math.random()*999),name,emo,ay:{},hist:[],days:[],set:{pause:5,rep:3,mode:"auto"}});
+/* ---------- hitung ---------- */
+const st=(k,n,a)=>(k.ay[n]||{})[a]||0;
+function surahStat(k,n){const s=SU[n-78],o=k.ay[n]||{};let h=0,l=0;for(let a=1;a<=s.c;a++){if(o[a]===2)h++;else if(o[a]===1)l++}return{h,l,c:s.c}}
+function stage(k,n){const {h,l,c}=surahStat(k,n),ses=k.hist.filter(x=>x.n===n).length;
+ if(h===c)return ses>=3?4:3;if(h>0)return 2;if(l>0||ses>0)return 1;return 0}
+function stars(k,n){return n?surahStat(k,n).h:SU.reduce((t,s)=>t+surahStat(k,s.n).h,0)}
+function streak(k){const ds=[...new Set(k.days)].sort();if(!ds.length)return 0;const t=dayN(today());let last=dayN(ds[ds.length-1]);if(last<t-1)return 0;let c=1;for(let i=ds.length-2;i>=0;i--){if(dayN(ds[i])===last-1){c++;last--}else break}return c}
+function totals(k){let sr=0,ay=0;SU.forEach(s=>{const x=surahStat(k,s.n);ay+=x.h;if(x.h===x.c)sr++});return{sr,ay,pct:Math.round(ay/564*1000)/10}}
+/* ---------- bunga ---------- */
+function flower(n,sg){const [c1,c2]=COL[n%5],pt=5+n%5;let o='<svg viewBox="0 0 100 100"><ellipse cx="50" cy="90" rx="42" ry="9" fill="#cdb98f"/>';
+ if(sg===0)return o+'<ellipse cx="50" cy="82" rx="22" ry="7" fill="#b89f70"/></svg>';
+ if(sg===1)return o+'<path d="M50 84V62" stroke="#6f9a68" stroke-width="4"/><ellipse cx="42" cy="62" rx="9" ry="5" fill="#8fbf86" transform="rotate(-30 42 62)"/><ellipse cx="58" cy="60" rx="9" ry="5" fill="#8fbf86" transform="rotate(30 58 60)"/></svg>';
+ const h=sg===2?44:sg===3?30:26,r=sg===2?7:sg===3?13:15;
+ o+='<g class="sway"><path d="M50 86V'+h+'" stroke="#6f9a68" stroke-width="4"/><ellipse cx="40" cy="70" rx="10" ry="5" fill="#8fbf86" transform="rotate(-25 40 70)"/>';
+ if(sg===4)o+='<circle cx="50" cy="'+h+'" r="'+(r+10)+'" fill="#fff6bf" opacity=".6"/>';
+ for(let i=0;i<pt;i++)o+='<ellipse cx="50" cy="'+(h-r*.9)+'" rx="'+(r*.55)+'" ry="'+r+'" fill="'+c1+'" stroke="'+c2+'" stroke-width="1.5" transform="rotate('+(i*360/pt)+' 50 '+h+')"/>';
+ return o+'<circle cx="50" cy="'+h+'" r="'+(r*.45)+'" fill="'+(sg===2?"#f2d77a":"#f0c14b")+'"/></g>'+(sg===4?'<text x="76" y="26" font-size="14">✨</text>':'')+'</svg>'}
+const SGN=["Tanah kosong","Tunas","Tanaman kecil","Bunga mekar","Bunga istimewa"];
+/* ---------- audio & sesi ---------- */
+const au=new Audio();let sess=null,timer=null;
+const url=(n,a)=>"https://cdn.islamic.network/quran/audio/128/ar.alafasy/"+(T[n]&&T[n].num?T[n].num[a-1]:SU[n-78].g+a-1)+".mp3";
+const nz=s=>s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[ٱأإآ]/g,"ا");
+const noB=t=>nz(t).startsWith("بسم الله الرحمن الرحيم")?t.split(" ").slice(4).join(" "):t;
+async function getText(n){if(T[n])return T[n];TERR=null;try{const c=new AbortController(),to=setTimeout(()=>c.abort(),15000);const g=async e=>{const r=await fetch("https://api.alquran.cloud/v1/surah/"+n+"/"+e,{signal:c.signal});if(!r.ok)throw "HTTP "+r.status;const j=await r.json();if(j.code!==200||!j.data||!j.data.ayahs)throw "format data tidak dikenal";return j.data.ayahs};const [A,I]=await Promise.all([g("quran-uthmani"),g("id.indonesian")]);clearTimeout(to);const m=SU[n-78].c;[A,I].forEach(L=>{if(L.length!==m||L.some((x,i)=>x.numberInSurah!==i+1||!x.text))throw "jumlah atau urutan ayat tidak cocok"});T[n]={ar:A.map((x,i)=>i===0?noB(x.text):x.text),id:I.map(x=>x.text),num:A.map(x=>x.number)};return T[n]}catch(e){TERR=String((e&&e.name==="AbortError")?"waktu habis":(e&&e.message)||e||"tidak terhubung");return null}}
+function stopS(){clearTimeout(timer);au.pause();au.onended=au.onerror=null}
+function playAyah(){stopS();const s=sess;s.phase="listen";s.msg=CHEER[0];s.err=0;draw();
+ au.src=url(s.n,s.a);au.onended=()=>{s.phase="turn";s.msg=CHEER[1];draw();const k=kid();if(k.set.mode==="auto"&&k.set.pause>0){s.left=k.set.pause;tick()}};
+ au.onerror=()=>{s.phase="turn";s.err=1;s.msg="Audio ayat ini belum tersedia. Kamu bisa membaca sendiri, lalu tekan Lanjut.";draw()};
+ au.play().catch(()=>{})}
+function tick(){const s=sess;if(!s||s.phase!=="turn")return;draw();if(s.left<=0){next();return}timer=setTimeout(()=>{s.left--;tick()},1000)}
+function next(){const s=sess,k=kid();stopS();s.msg=CHEER[3];const last=s.scope==="ayat"?s.a:SU[s.n-78].c,first=s.scope==="ayat"?s.a:1;
+ if(s.a<last){s.a++;playAyah();return}
+ s.round++;if(s.round<s.rep){s.a=first;playAyah();return}finish()}
+function finish(){const s=sess,k=kid();stopS();s.phase="done";s.msg="MasyaAllah, selesai!";
+ k.hist.push({d:today(),t:Date.now(),n:s.n,rep:s.rep,sc:s.scope});if(k.hist.length>400)k.hist=k.hist.slice(-400);
+ const had=k.days.includes(today());if(!had){k.days.push(today());const c=streak(k);if([3,7,14,30].includes(c))toast("🌸 Hebat! "+c+" hari berturut-turut!")}
+ const o=k.ay[s.n]=k.ay[s.n]||{};if(s.scope==="surat")for(let a=1;a<=SU[s.n-78].c;a++)if(!o[a])o[a]=1;else;else if(!o[s.a])o[s.a]=1;
+ save();draw()}
+async function runDiag(o){const L=[],w=s=>{L.push(s);o.innerHTML=L.map(esc).join("<br>")};w("Memeriksa…");
+ for(const n of [78,114,112]){const s=SU[n-78];const t=await getText(n);if(!t){w("❌ "+s.name+": gagal dimuat ("+TERR+")");continue}
+  const hk=t.ar.filter(x=>/[\u064B-\u065F\u0670]/.test(x)).length;w((hk===s.c?"✅ ":"⚠️ ")+s.name+": "+t.ar.length+"/"+s.c+" ayat, harakat terbaca di "+hk+" ayat");
+  const r=await Promise.all(t.ar.map((_,i)=>new Promise(ok=>{const a=new Audio(),f=v=>{a.onloadedmetadata=a.onerror=null;ok(v)};a.preload="metadata";a.onloadedmetadata=()=>f(1);a.onerror=()=>f(0);setTimeout(()=>f(0),10000);a.src=url(n,i+1)})));w((r.every(Boolean)?"✅ ":"❌ ")+s.name+": audio tersedia "+r.filter(Boolean).length+"/"+s.c+" ayat")}
+ w("Selesai.")}
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),3500)}
+/* ---------- tampilan ---------- */
+function go(v,p){stopS();if(v!=="surah")sess=null;view=v;P=p||{};draw();scrollTo(0,0)}
+function kidBar(){return '<div class="kids">'+S.kids.map(k=>'<button class="kid '+(k.id===S.cur?"on":"")+'" data-c="'+k.id+'" aria-label="'+esc(k.name)+'">'+k.emo+'</button>').join("")+'</div>'}
+function draw(){const a=$("#app");
+ if(!S.kids.length){a.innerHTML=welcome();bind();return}
+ if(!kid())S.cur=S.kids[0].id;
+ a.dataset.v=view;a.innerHTML=({home,garden,surah,report,parent,pick,setoran,sambung,tebak,doa,kisah})[view]();bind()}
+function welcome(){return '<div class="sky"><h1>🌿 Kebun Hafalanku</h1><p>Setiap Ayat yang Dijaga, Menumbuhkan Bunga di Kebunku.</p></div>'+pwCard()+'<div class="card"><h2>Tambah anak pertama</h2><p>Tulis nama, lalu pilih bunga identitasnya.</p>'+kform()+'</div>'}
+function kform(k){k=k||{};return '<input id="kn" placeholder="Nama anak" value="'+esc(k.name||"")+'" maxlength="20"><div class="row" id="ke" style="margin:8px 0">'+EMO.map(e=>'<button class="btn ghost '+((k.emo||EMO[0])===e?"sel":"")+'" data-e="'+e+'" style="font-size:26px">'+e+'</button>').join("")+'</div><button class="btn big" id="ksave" data-id="'+(k.id||"")+'">Simpan</button>'}
+function pick(){return '<h2>Pilih Surat</h2><button class="btn ghost" data-go="home">← Kembali</button><div class="grid">'+SU.map(s=>{const sg=stage(kid(),s.n);return '<button class="plot" data-go="surah" data-n="'+s.n+'">'+flower(s.n,sg)+'<small>'+(s.n-77)+'. '+esc(s.name)+'</small></button>'}).join("")+'</div>'}
+function banner(){const c=(x,y,s)=>'<g fill="#fff" opacity=".92" transform="translate('+x+' '+y+') scale('+s+')"><ellipse cx="30" cy="20" rx="30" ry="14"/><ellipse cx="55" cy="15" rx="22" ry="12"/><ellipse cx="9" cy="22" rx="14" ry="9"/></g>',
+ t=(x,s)=>'<g transform="translate('+x+' '+(52-18*s)+') scale('+s+')"><rect x="-5" y="22" width="10" height="42" rx="4" fill="#d9bfa3"/><circle cx="0" cy="14" r="26" fill="#b7cfb0"/><circle cx="-18" cy="28" r="16" fill="#a9c6a2"/><circle cx="18" cy="28" r="16" fill="#a9c6a2"/></g>',
+ f=(x,y,k)=>'<g transform="translate('+x+' '+y+')"><rect x="-1.5" y="0" width="3" height="20" rx="1.5" fill="#8fb58a"/>'+[0,72,144,216,288].map(a=>'<ellipse cx="0" cy="-11" rx="4.2" ry="6" fill="'+k+'" transform="rotate('+a+' 0 -5)"/>').join("")+'<circle cx="0" cy="-5" r="3.6" fill="#f7e7a6"/></g>',
+ b=(x,y)=>'<g transform="translate('+x+' '+y+')"><ellipse cx="-7" cy="-3" rx="8" ry="5.5" fill="#f4c9d4" transform="rotate(-25 -7 -3)"/><ellipse cx="7" cy="-3" rx="8" ry="5.5" fill="#d9cdf0" transform="rotate(25 7 -3)"/><ellipse cx="-5" cy="3" rx="5" ry="3.5" fill="#f4c9d4"/><ellipse cx="5" cy="3" rx="5" ry="3.5" fill="#d9cdf0"/><rect x="-1" y="-5" width="2" height="12" rx="1" fill="#8a7a6a"/></g>',
+ K=["#f4c9d4","#d9cdf0","#f7e7a6"];let fl="";for(let i=0;i<15;i++)fl+=f(24+i*43,96+(i%3)*7,K[i%3]);
+ return '<svg class="sv-wide" viewBox="0 0 640 130" width="100%" role="img" aria-label="Ilustrasi taman" style="border-radius:16px;display:block"><rect width="640" height="130" fill="#fbf1d6"/><circle cx="578" cy="30" r="17" fill="#f7e7a6"/>'+c(40,12,.8)+c(250,26,.7)+c(420,8,.85)+'<ellipse cx="320" cy="150" rx="440" ry="48" fill="#cfe3c8"/>'+t(110,.9)+t(330,.8)+t(540,.9)+fl+b(200,58)+b(450,66)+'</svg>'}
+function home(){const k=kid(),t=totals(k),bl=SU.filter(s=>stage(k,s.n)>=3).length,sk=streak(k),
+ mi=(go,cls,ic,lb)=>'<button class="btn hm '+cls+'" data-go="'+go+'"><span class="mi" aria-hidden="true">'+ic+'</span><span class="ml">'+lb+'</span></button>',
+ fls=SU.map((s,i)=>'<div class="fl'+(i>=12?" more":"")+'" title="'+esc(s.name)+'">'+flower(s.n,stage(k,s.n))+'</div>').join("");
+ const pw=pwCard();return '<div class="home'+(pw?" has-pwa":"")+'">'+
+ '<header class="h-head sky"><h1>🌿 Kebun Hafalanku</h1><div class="tag">Setiap Ayat yang Dijaga, Menumbuhkan Bunga di Kebunku.</div></header>'+
+ '<div class="h-kids">'+kidBar()+'</div>'+pw+
+ '<section class="h-prof card"><div class="pe">'+k.emo+'</div><h2>Assalamu’alaikum, '+esc(k.name)+'!</h2></section>'+
+ '<section class="h-stats stats"><div class="stat"><b>'+t.sr+'</b>surat dihafal</div><div class="stat"><b>'+bl+'</b>bunga mekar</div><div class="stat"><b>⭐ '+stars(k)+'</b>total bintang</div><div class="stat"><b>🌸 '+sk+'</b>hari berturut</div></section>'+
+ '<section class="h-garden card"><div class="gscene">'+scene("siang").replace("<svg ",'<svg class="sv-tall" ')+banner()+'</div><div class="gfl">'+fls+'</div></section>'+
+ '<nav class="h-menu" aria-label="Menu utama">'+mi("pick","full","▶","Mulai Murojaah")+mi("sambung","lav","🧩","Sambung Ayat")+mi("tebak","yel","🎯","Tebak Ayat")+mi("doa","pink","🕊️","Doa Harianku")+mi("kisah","","📖","Kisah dari <span class=\"nw\">Al-Qur’an</span>")+mi("garden","pink","🌷","Kebun Saya")+mi("report","lav","📊","Laporan")+mi("parent","yel full","🔒","Panel Orang Tua")+'</nav></div>'}
+function garden(){const k=kid();return '<div class="row sp"><h2>Kebun '+k.emo+' '+esc(k.name)+'</h2><button class="btn ghost" data-go="home">← Beranda</button></div><p style="color:var(--mut)">Ketuk petak untuk murojaah. Bunga tumbuh sesuai hafalan yang sudah dikonfirmasi.</p><div class="grid">'+SU.map(s=>{const g=stage(k,s.n);return '<button class="plot" data-go="surah" data-n="'+s.n+'">'+flower(s.n,g)+'<small>'+(s.n-77)+'. '+esc(s.name)+'<br>'+SGN[g]+' · ⭐'+stars(k,s.n)+'/'+s.c+'</small></button>'}).join("")+'</div>'}
+function surah(){const k=kid(),n=P.n,s=SU[n-78],x=sess&&sess.n===n?sess:(sess={n,a:1,scope:"surat",rep:k.set.rep,round:0,phase:"idle",msg:"Yuk, dengarkan dahulu.",left:0}),t=T[n];
+ const ay=x.a,ar=t?t.ar[ay-1]:null,id=t?t.id[ay-1]:null;
+ let h='<div class="row sp"><h2>'+(n-77)+'. '+esc(s.name)+'</h2><button class="btn ghost" data-go="garden">← Kebun</button></div><div style="color:var(--mut)">'+s.c+' ayat · ⭐ '+stars(k,n)+' · '+SGN[stage(k,n)]+'</div>';
+ if(!t){h+='<div class="card">'+(TERR?'<div class="warn">Ayat belum dapat dimuat dari sumber tepercaya (alquran.cloud). Penyebab: '+esc(TERR)+'. Aplikasi tidak menampilkan teks pengganti.</div>':'Memuat teks ayat…')+'<button class="btn big" id="reload">🔄 Coba lagi</button></div>'}
+ else{h+='<div class="card"><div class="msg">'+esc(x.msg)+(x.phase==="turn"&&k.set.mode==="auto"&&k.set.pause>0?' ('+x.left+' dtk)':'')+'</div>'+(x.err?'<div class="warn">Audio belum tersedia untuk ayat ini.</div>':'')+
+ '<div style="color:var(--mut);text-align:center">Ayat '+ay+' dari '+s.c+' · putaran '+Math.min(x.round+1,x.rep)+'/'+x.rep+'</div><div class="ar" lang="ar" dir="rtl">'+esc(ar)+' <span class="an">'+String(ay).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])+'</span></div><div style="text-align:center;color:var(--mut)">'+esc(id)+'</div>'+
+ '<div class="dots" style="text-align:center">'+Array.from({length:x.rep},(_,i)=>'<span class="'+(i<x.round?"d":"")+'">🌸</span>').join("")+'</div>'+
+ '<div class="row" style="justify-content:center"><button class="btn lav" id="prev">⏮</button><button class="btn" id="play">'+(x.phase==="listen"?"⏸ Jeda":"▶ Putar")+'</button><button class="btn pink" id="again">🔁 Ulangi</button><button class="btn lav" id="nxt">⏭</button></div>'+
+ (x.phase==="turn"?'<button class="btn big yel" id="cont">Lanjut ➜</button>':'')+(x.phase==="done"?'<div class="msg">🌸 Sesi selesai! Bintang diberikan setelah orang tua/guru mengonfirmasi hafalanmu.</div>':'')+'</div>'}
+ h+='<div class="card"><b>Pengaturan belajar</b><div class="row"><button class="btn '+(k.set.mode==="auto"?"sel":"ghost")+'" data-mode="auto">Dengarkan dan Ikuti</button><button class="btn '+(k.set.mode==="manual"?"sel":"ghost")+'" data-mode="manual">Manual</button></div>'+
+ '<div>Waktu jeda</div><div class="row">'+PAUSES.map(p=>'<button class="btn ghost '+(k.set.pause===p?"sel":"")+'" data-pause="'+p+'">'+(p?p+" dtk":"Manual")+'</button>').join("")+'</div>'+
+ '<div>Pengulangan</div><div class="row">'+REPS.map(r=>'<button class="btn ghost '+(x.rep===r?"sel":"")+'" data-rep="'+r+'">'+(r===1?"1×":r+" kali")+'</button>').join("")+'</div>'+
+ '<div>Yang diulang</div><div class="row"><button class="btn '+(x.scope==="surat"?"sel":"ghost")+'" data-scope="surat">Seluruh surat</button><button class="btn '+(x.scope==="ayat"?"sel":"ghost")+'" data-scope="ayat">Ayat ini saja</button></div>'+
+ '<div>Pilih ayat</div><select id="selA">'+Array.from({length:s.c},(_,i)=>'<option value="'+(i+1)+'" '+(i+1===ay?"selected":"")+'>Ayat '+(i+1)+(st(k,n,i+1)===2?" ⭐":"")+'</option>').join("")+'</select><button class="btn big" id="start" style="margin-top:8px">▶ Mulai Sesi</button></div>';
+ return h}
+function report(){const k=kid(),t=totals(k),sk=streak(k),rev=SU.filter(s=>{const x=surahStat(k,s.n);if(!x.l&&!x.h)return false;const last=k.hist.filter(q=>q.n===s.n).pop();return !last||dayN(today())-dayN(last.d)>=7});
+ return '<div class="row sp"><h2>Laporan '+k.emo+' '+esc(k.name)+'</h2><button class="btn ghost" data-go="home">← Beranda</button></div><div class="stats"><div class="stat"><b>'+t.sr+'/37</b>surat dihafal</div><div class="stat"><b>'+t.ay+'/564</b>ayat dihafal</div><div class="stat"><b>'+t.pct+'%</b>Juz 30</div><div class="stat"><b>⭐ '+t.ay+'</b>total bintang</div></div><div class="card"><div class="bar"><i style="width:'+t.pct+'%"></i></div><p>🌸 Streak: <b>'+sk+' hari</b> · total hari murojaah: '+new Set(k.days).size+'</p></div>'+
+ '<div class="card"><h3>Perlu diulang</h3>'+(rev.length?rev.map(s=>esc(s.name)).join(", ")+'<div style="color:var(--mut);font-size:14px">Sudah dipelajari tetapi belum dimurojaah 7 hari terakhir.</div>':'Belum ada.')+'</div>'+
+ '<div class="card"><h3>Riwayat terakhir</h3>'+(k.hist.length?'<table>'+k.hist.slice(-15).reverse().map(q=>'<tr><td>'+q.d+'</td><td>'+esc(SU[q.n-78].name)+'</td><td>'+q.rep+'×</td></tr>').join("")+'</table>':'Belum ada sesi murojaah.')+'</div>'}
+function parent(){
+ if(!P.ok){return '<div class="row sp"><h2>🔒 Panel Orang Tua</h2><button class="btn ghost" data-go="home">← Beranda</button></div><div class="card">'+(S.pin?'<p>Masukkan PIN orang tua/guru.</p>':'<p>Buat PIN 4 angka supaya anak tidak bisa mengubah nilai hafalan.</p>')+'<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN 4 angka"><button class="btn big" id="pinok" style="margin-top:8px">'+(S.pin?"Masuk":"Simpan PIN")+'</button><div id="perr" class="warn" style="display:none"></div></div>'}
+ const k=kid(),tab=P.tab||"anak";let h='<div class="row sp"><h2>🔓 Panel Orang Tua</h2><button class="btn ghost" data-go="home">← Selesai</button></div>'+kidBar()+'<div class="row"><button class="btn '+(tab==="anak"?"sel":"ghost")+'" data-tab="anak">Profil</button><button class="btn '+(tab==="konfirmasi"?"sel":"ghost")+'" data-tab="konfirmasi">Konfirmasi hafalan</button><button class="btn ghost" data-go="report">Laporan</button><button class="btn ghost" data-go="setoran">📝 Setoran</button></div>';
+ if(tab==="anak"){h+='<div class="card"><h3>Ubah profil '+k.emo+'</h3>'+kform(k)+'<button class="btn pink" id="kdel">Hapus profil ini</button></div><div class="card"><h3>Tambah anak</h3>'+kform()+'</div><div class="card"><button class="btn ghost" id="chpin">Ganti PIN</button></div><div class="card"><h3>Cek sumber ayat</h3><p style="color:var(--mut)">Menguji An-Naba’, Al-Ikhlas, dan An-Nas: teks, harakat, jumlah ayat, dan audio.</p><button class="btn lav" id="diag">Uji Coba Sumber Data</button><div id="dout" style="margin-top:8px"></div></div>'+cadanganKartu()}
+ else{const n=P.n||78,s=SU[n-78];h+='<div class="card"><h3>Konfirmasi hafalan '+esc(k.name)+'</h3><select id="cs">'+SU.map(q=>'<option value="'+q.n+'" '+(q.n===n?"selected":"")+'>'+(q.n-77)+'. '+q.name+' (⭐'+stars(k,q.n)+'/'+q.c+')</option>').join("")+'</select><p style="color:var(--mut)">Ketuk ayat untuk mengubah status: ⚪ Belum Hafal → 🌱 Sedang Dipelajari → ⭐ Sudah Hafal. Bintang hanya untuk Sudah Hafal.</p><div class="row">'+Array.from({length:s.c},(_,i)=>{const v=st(k,n,i+1);return '<button class="btn '+(v===2?"yel":v===1?"":"ghost")+'" style="min-width:60px;padding:8px" data-ay="'+(i+1)+'">'+(i+1)+(v===2?"⭐":v===1?"🌱":"")+'</button>'}).join("")+'</div><button class="btn lav" id="allh">Semua ayat Sudah Hafal</button></div>'}
+ return h}
+/* ---------- setoran hafalan ---------- */
+const SG={L:["🌟","Lancar"],T:["🤝","Dituntun"],U:["🔁","Ulang"]};
+const fdate=d=>{try{return new Date(d+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}};
+const sCnt=(r,c)=>{let L=0,T=0,U=0;for(let a=1;a<=c;a++){const g=r[a];if(g==="L")L++;else if(g==="T")T++;else if(g==="U")U++}return{L,T,U}};
+function needList(k){const m={};(k.setor||[]).forEach(x=>{for(const a in x.r)m[x.n+":"+a]=x.r[a]});return Object.keys(m).filter(q=>m[q]!=="L").map(q=>{const p=q.split(":");return{n:+p[0],a:+p[1],g:m[q]}}).sort((x,y)=>x.n-y.n||x.a-y.a)}
+function sProg(k){const H=k.setor||[];if(!H.length)return '<div class="card">Belum ada riwayat setoran.</div>';
+ const by={};H.forEach(x=>(by[x.n]=by[x.n]||[]).push(x));
+ let h='<div class="card"><h3>Perkembangan</h3>'+Object.keys(by).map(n=>{const L=by[n],c=SU[n-78].c,a=sCnt(L[L.length-1].r,c).L,b=L.length>1?sCnt(L[L.length-2].r,c).L:null;return '<div class="row sp"><span>'+esc(SU[n-78].name)+'</span><span>🌟 '+a+'/'+c+(b===null?'':a>b?' ▲ +'+(a-b):a<b?' ▼ '+(a-b):' =')+'</span></div>'}).join("")+'</div>';
+ const nd=needList(k),gr={};nd.forEach(x=>(gr[x.n]=gr[x.n]||[]).push(x));
+ h+='<div class="card"><h3>Perlu dilatih kembali</h3>'+(nd.length?Object.keys(gr).map(n=>'<div style="margin:6px 0"><b>'+esc(SU[n-78].name)+'</b>: ayat '+gr[n].map(x=>x.a+(x.g==="U"?"🔁":"🤝")).join(", ")+' <button class="btn ghost" data-go="surah" data-n="'+n+'">Latih</button></div>').join(""):'Tidak ada. MasyaAllah!')+'</div>';
+ return h+'<div class="card"><h3>Riwayat setoran</h3><table>'+H.slice(-12).reverse().map(x=>{const q=sCnt(x.r,SU[x.n-78].c);return '<tr><td>'+fdate(x.d)+'</td><td>'+esc(SU[x.n-78].name)+'</td><td>🌟'+q.L+' 🤝'+q.T+' 🔁'+q.U+(x.ok?' ⭐':'')+'</td></tr>'}).join("")+'</table></div>'}
+function setoran(){const k=kid(),n=P.n;
+ let h='<div class="row sp"><h2>📝 Setoran Hafalan</h2><button class="btn ghost" data-go="home">← Beranda</button></div>'+kidBar();
+ if(!P.ok)return h+'<div class="card" style="text-align:center"><h3>🔒 Khusus orang tua</h3><p>Setoran hafalan hanya bisa dibuka orang tua atau guru. '+(S.pin?'Masukkan PIN.':'Buat PIN 4 angka.')+'</p><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN 4 angka"><button class="btn big" id="pinok" style="margin-top:8px">'+(S.pin?"Masuk":"Simpan PIN")+'</button><div id="perr" class="warn" style="display:none"></div><button class="btn ghost" data-go="home">← Beranda</button></div>';
+ if(!n)return h+'<div class="card"><h3>'+k.emo+' '+esc(k.name)+', pilih surat yang akan disetorkan</h3><select id="ss">'+SU.map(q=>'<option value="'+q.n+'" '+(k.dr&&k.dr.n===q.n?"selected":"")+'>'+(q.n-77)+'. '+esc(q.name)+' ('+q.c+' ayat)</option>').join("")+'</select><button class="btn big" id="sgo" style="margin-top:8px">Mulai Setoran</button>'+(k.dr?'<p style="color:var(--mut)">Penilaian '+esc(SU[k.dr.n-78].name)+' belum selesai. Pilih surat itu untuk melanjutkan.</p>':'')+'</div>'+sProg(k);
+ const s=SU[n-78];
+ if(!P.ok)return h+'<div class="card" style="text-align:center"><h3>'+esc(s.name)+'</h3><p>Bacalah hafalanmu di hadapan orang tua. Setelah itu orang tua menilai setiap ayat.</p><p><b>🔒 Khusus orang tua</b> — '+(S.pin?'masukkan PIN.':'buat PIN 4 angka.')+'</p><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN 4 angka"><button class="btn big" id="pinok" style="margin-top:8px">'+(S.pin?"Masuk":"Simpan PIN")+'</button><div id="perr" class="warn" style="display:none"></div><button class="btn ghost" data-go="setoran">← Pilih surat lain</button></div>';
+ const t=T[n],dr=k.dr&&k.dr.n===n?k.dr:(k.dr={n,r:{},t:Date.now()}),dn=Object.keys(dr.r).length;
+ if(P.fin){const q=sCnt(dr.r,s.c);return h+'<div class="card"><h3>Ringkasan setoran '+esc(s.name)+'</h3><p>'+fdate(today())+'</p><div class="stats"><div class="stat"><b>🌟 '+q.L+'</b>Lancar</div><div class="stat"><b>🤝 '+q.T+'</b>Dituntun</div><div class="stat"><b>🔁 '+q.U+'</b>Ulang</div><div class="stat"><b>'+s.c+'</b>ayat</div></div><p style="color:var(--mut)">Konfirmasi untuk menyimpan ke riwayat. Ayat Dituntun dan Ulang masuk daftar perlu dilatih.</p><button class="btn big yel" id="sok2">✅ Simpan &amp; tandai ayat Lancar sebagai dikuasai ⭐</button><button class="btn big" id="sok1" style="margin-top:8px">💾 Simpan setoran saja</button><button class="btn ghost" id="sback">← Kembali menilai</button></div>'}
+ h+='<div class="card"><div class="row sp"><b>'+esc(s.name)+' · '+fdate(today())+'</b><span>'+dn+'/'+s.c+' dinilai</span></div><div class="bar"><i style="width:'+Math.round(dn/s.c*100)+'%"></i></div></div>';
+ if(!t)h+='<div class="warn">'+(TERR?'Teks ayat belum dapat dimuat ('+esc(TERR)+'). Penilaian tetap bisa dilakukan per nomor ayat. ':'Memuat teks ayat… ')+'<button class="btn" id="sreload">🔄 Coba lagi</button></div>';
+ for(let a=1;a<=s.c;a++)h+='<div class="card">'+(t?'<div class="ar" lang="ar" dir="rtl" style="font-size:clamp(28px,7.5vw,38px);margin:0 0 6px">'+esc(t.ar[a-1])+' <span class="an">'+String(a).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])+'</span></div><div style="text-align:center;color:var(--mut);font-size:14px">'+esc(t.id[a-1])+'</div>':'<b>Ayat '+a+'</b>')+'<div class="row" style="justify-content:center;margin-top:6px">'+["L","T","U"].map(g=>'<button class="btn '+(dr.r[a]===g?"sel":"ghost")+'" data-g="'+g+'" data-a="'+a+'">'+SG[g][0]+' '+SG[g][1]+'</button>').join("")+'</div></div>';
+ return h+'<button class="btn big" id="sfin" '+(dn<s.c?"disabled":"")+'>Selesai menilai ➜</button>'+(dn<s.c?'<p style="color:var(--mut);text-align:center">Nilai semua ayat dulu ya ('+(s.c-dn)+' tersisa).</p>':"")}
+function simpanSetoran(mark){const k=kid(),n=P.n,s=SU[n-78],dr=k.dr,o=k.ay[n]=k.ay[n]||{};if(!dr||dr.n!==n)return;
+ (k.setor=k.setor||[]).push({id:"s"+Date.now(),d:today(),t:Date.now(),n,r:Object.assign({},dr.r),ok:mark?1:0});
+ let bt=0;for(let a=1;a<=s.c;a++){const g=dr.r[a];if(g==="L"&&mark){if(o[a]!==2)bt++;o[a]=2}else if(g&&!o[a])o[a]=1}
+ if(k.setor.length>300)k.setor=k.setor.slice(-300);k.dr=null;save();toast(mark&&bt?"⭐ "+bt+" ayat dikuasai!":"Setoran tersimpan");go("setoran",{})}
+/* ---------- sambung ayat ---------- */
+let lvSel="mudah",gm=null;
+const LV={mudah:"🌱 Mudah · sambung 1 ayat",sedang:"🌿 Sedang · sambung beberapa ayat",tantangan:"🌸 Tantangan · bagian acak"};
+const shf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function buatGame(n,lv){const t=T[n],c=SU[n-78].c,k=Math.min(lv==="mudah"?1:lv==="sedang"?2:3,c-1),opt=lv==="tantangan"?4:3;
+ const seq=(s,len)=>t.ar.slice(s-1,s-1+len),key=a=>a.join("|"),starts=[];for(let s=1;s<=c-k;s++)starts.push(s);
+ const qs=shf(starts).slice(0,5).map(s=>{const ans=seq(s+1,k),seen=new Set([key(ans)]),pool=[];
+  for(let q=1;q<=c-k+1;q++){if(q===s+1)continue;const x=seq(q,k);if(x.length===k&&!seen.has(key(x)))pool.push({q,x})}
+  shf(pool);if(lv==="tantangan"){const i=pool.findIndex(p=>p.q===s+2);if(i>0)pool.unshift(pool.splice(i,1)[0])}
+  const ds=[];pool.forEach(p=>{if(ds.length<opt-1&&!seen.has(key(p.x))){seen.add(key(p.x));ds.push(p.x)}});
+  return{s,k,os:shf([{x:ans,ok:1}].concat(ds.map(x=>({x,ok:0})))),pick:-1}}).filter(q=>q.os.length>=2);
+ return{n,lv,qs,i:0,score:0}}
+function sambung(){const k=kid(),n=P.n;
+ let h='<div class="row sp"><h2>🧩 Sambung Ayat</h2><button class="btn ghost" data-go="home">← Beranda</button></div>'+kidBar();
+ if(!n)return h+'<div class="card"><h3>'+k.emo+' '+esc(k.name)+', pilih surat</h3><select id="ms">'+SU.map(q=>'<option value="'+q.n+'">'+(q.n-77)+'. '+esc(q.name)+' ('+q.c+' ayat)</option>').join("")+'</select><div style="margin:8px 0 4px">Tingkat kesulitan</div>'+Object.keys(LV).map(l=>'<button class="btn '+(lvSel===l?"sel":"ghost")+'" data-lv="'+l+'" style="display:block;width:100%;margin:4px 0">'+LV[l]+'</button>').join("")+'<button class="btn big" id="mgo" style="margin-top:8px">▶ Main</button></div>'+skorKartu(k,"sambung");
+ const s=SU[n-78],t=T[n];
+ h+='<div style="color:var(--mut)">'+esc(s.name)+' · '+LV[lvSel]+'</div>';
+ if(!t)return h+'<div class="card">'+(TERR?'<div class="warn">Ayat belum dapat dimuat dari sumber tepercaya (alquran.cloud). Penyebab: '+esc(TERR)+'. Permainan tidak memakai teks pengganti.</div>':'Memuat teks ayat…')+'<button class="btn big" id="mreload">🔄 Coba lagi</button><button class="btn ghost" data-go="sambung">← Pilih surat lain</button></div>';
+ if(!gm||gm.n!==n||gm.lv!==lvSel)gm=buatGame(n,lvSel);
+ const N=gm.qs.length;if(!N)return h+'<div class="card">Surat ini belum bisa dimainkan.<button class="btn ghost" data-go="sambung">← Pilih surat lain</button></div>';
+ if(gm.i>=N)return h+'<div class="card" style="text-align:center"><div style="font-size:48px">'+(gm.score===N?"🌸":"🌱")+'</div><h3>'+gm.score+' dari '+N+' benar</h3><p>'+(gm.score===N?"MasyaAllah, sempurna!":gm.score*2>=N?"Bagus sekali, terus berlatih ya!":"Ayo coba lagi, pasti bisa!")+'</p><button class="btn big" id="magain">🔁 Main lagi</button><button class="btn ghost" data-go="sambung">← Pilih surat lain</button></div>';
+ const q=gm.qs[gm.i],dn=q.pick>=0;
+ h+='<div class="card"><div class="row sp"><b>Soal '+(gm.i+1)+'/'+N+'</b><span>🌸 '+gm.score+'</span></div><div style="color:var(--mut);text-align:center">Ayat awal</div><div class="ar" lang="ar" dir="rtl" style="margin:6px 0">'+esc(t.ar[q.s-1])+'</div>'+(gm.lv!=="tantangan"?'<div style="text-align:center"><button class="btn lav" id="mhear">🔊 Dengar ayat ini</button></div>':'')+'<p style="text-align:center"><b>Pilih lanjutan yang benar'+(q.k>1?' ('+q.k+' ayat)':'')+':</b></p>'+
+  q.os.map((o,i)=>'<button class="opt'+(dn&&o.ok?" good":dn&&i===q.pick?" bad":"")+'" data-o="'+i+'" '+(dn?"disabled":"")+'>'+(dn&&o.ok?"✅ ":dn&&i===q.pick?"❌ ":"")+o.x.map(a=>esc(a)).join('<hr>')+'</button>').join("");
+ if(dn){const ok=q.os[q.pick].ok;h+='<div class="'+(ok?"msg":"warn")+'">'+(ok?"✅ Benar! MasyaAllah!":"🔁 Perlu dicoba lagi. Jawaban yang benar ditandai ✅ (ayat "+(q.s+1)+(q.k>1?"–"+(q.s+q.k):"")+").")+'</div><button class="btn big" id="mnext">'+(gm.i+1<N?"Lanjut ➜":"Lihat hasil ➜")+'</button>'}
+ return h+'</div>'}
+/* ---------- tebak ayat ---------- */
+let tmSel="campur",tg=null,JZ=null,TX=null;
+const TM={campur:"🎲 Campur semua",awal:"✍️ Awal ayat → nama surat",next:"➡️ Ayat berikutnya",audio:"🔊 Audio → nama surat"};
+const TOK=["MasyaAllah, hebat! 🌟","Barakallah, benar sekali! 🎉","Pintar sekali, terus semangat! ✨"],TNO=["Yuk, coba lagi! 🌱","Tidak apa-apa, ayo coba lagi ya! 🌱"];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+async function getJuz(){if(JZ)return JZ;TERR=null;try{const c=new AbortController(),to=setTimeout(()=>c.abort(),20000);
+ const r=await fetch("https://api.alquran.cloud/v1/juz/30/quran-uthmani",{signal:c.signal});clearTimeout(to);if(!r.ok)throw "HTTP "+r.status;const j=await r.json();
+ if(j.code!==200||!j.data||!j.data.ayahs)throw "format data tidak dikenal";const A=j.data.ayahs;if(A.length!==564)throw "jumlah ayat juz 30 tidak cocok";
+ const M={};A.forEach(x=>{if(!x.surah||!x.text)throw "format data tidak dikenal";const n=x.surah.number;if(n<78||n>114)throw "surat di luar juz 30";(M[n]=M[n]||[]).push(x)});
+ const R={};for(let n=78;n<=114;n++){const L=M[n]||[];if(L.length!==SU[n-78].c||L.some((x,i)=>x.numberInSurah!==i+1))throw "jumlah atau urutan ayat tidak cocok";R[n]={ar:L.map((x,i)=>i===0?noB(x.text):x.text),num:L.map(x=>x.number)}}
+ JZ=R;TX=null;return R}catch(e){TERR=String((e&&e.name==="AbortError")?"waktu habis":(e&&e.message)||e||"tidak terhubung");return null}}
+function tIdx(){if(TX)return TX;const all=[],cnt={};for(let n=78;n<=114;n++)JZ[n].ar.forEach((t,i)=>{const k=nz(t);cnt[k]=(cnt[k]||0)+1;all.push({n,a:i+1,t,k})});TX={all,cnt};return TX}
+const tNames=(n)=>shf(shf(SU.filter(s=>s.n!==n)).slice(0,3).map(s=>({l:s.name,ok:0})).concat([{l:SU[n-78].name,ok:1}]));
+function tSoal(type,used){const {all,cnt}=tIdx();for(let g=0;g<200;g++){const x=rnd(all);if(used.has(x.n+":"+x.a)||cnt[x.k]!==1)continue;const c=SU[x.n-78].c;
+ if(type==="awal"){const w=x.t.split(" ").filter(Boolean);if(w.length<4)continue;const W=Math.max(3,Math.ceil(w.length/2)),sn=w.slice(0,W).join(" "),key=nz(sn);
+  if(all.some(y=>y.n!==x.n&&nz(y.t.split(" ").filter(Boolean).slice(0,W).join(" "))===key))continue;
+  used.add(x.n+":"+x.a);return{type,x,sn,os:tNames(x.n),pick:-1}}
+ if(type==="audio"){used.add(x.n+":"+x.a);return{type,x,os:tNames(x.n),pick:-1}}
+ if(type==="next"){if(x.a>=c)continue;const ans=JZ[x.n].ar[x.a],ak=nz(ans);let ds=JZ[x.n].ar.filter((t,i)=>i!==x.a-1&&i!==x.a&&nz(t)!==ak);
+  if(ds.length<2)ds=ds.concat(shf(all.filter(y=>y.n!==x.n&&y.k!==ak).slice()).slice(0,2).map(y=>y.t));
+  ds=[...new Set(shf(ds.slice()))].slice(0,2);if(ds.length<2)continue;used.add(x.n+":"+x.a);
+  return{type,x,os:shf([{l:ans,ok:1,ar:1}].concat(ds.map(l=>({l,ok:0,ar:1})))),pick:-1}}}return null}
+function tBuat(mode){const ty=["awal","next","audio"],qs=[],used=new Set();for(let g=0;qs.length<10&&g<60;g++){const q=tSoal(mode==="campur"?ty[qs.length%3]:mode,used);if(q)qs.push(q)}return{qs,i:0,score:0,ok:0,skip:0}}
+const tUrl=(n,a)=>"https://cdn.islamic.network/quran/audio/128/ar.alafasy/"+JZ[n].num[a-1]+".mp3";
+function tebak(){const k=kid();let h='<div class="row sp"><h2>🎯 Tebak Ayat</h2><button class="btn ghost" data-go="home">← Beranda</button></div>'+kidBar();
+ if(!P.on)return h+'<div class="card"><h3>'+k.emo+' '+esc(k.name)+', pilih jenis tebakan</h3>'+Object.keys(TM).map(m=>'<button class="btn '+(tmSel===m?"sel":"ghost")+'" data-tm="'+m+'" style="display:block;width:100%;margin:4px 0">'+TM[m]+'</button>').join("")+'<p style="color:var(--mut)">10 soal dari seluruh surat Juz 30. Skor 10 poin tiap jawaban benar.</p><button class="btn big" id="tgo">▶ Main</button></div>'+skorKartu(k,"tebak");
+ if(!JZ)return h+'<div class="card">'+(TERR?'<div class="warn">Ayat belum dapat dimuat dari sumber tepercaya (alquran.cloud). Penyebab: '+esc(TERR)+'. Permainan tidak memakai teks pengganti.</div>':'Memuat seluruh ayat Juz 30…')+'<button class="btn big" id="treload">🔄 Coba lagi</button><button class="btn ghost" data-go="tebak">← Kembali</button></div>';
+ if(!tg)tg=tBuat(tmSel);const N=tg.qs.length;
+ if(!N)return h+'<div class="card">Soal belum bisa dibuat.<button class="btn ghost" data-go="tebak">← Kembali</button></div>';
+ if(tg.i>=N){const D=N-tg.skip;return h+'<div class="card" style="text-align:center"><div style="font-size:48px">'+(D&&tg.ok===D?"🏆":"🌟")+'</div><h3>Skor: '+tg.score+'</h3><p>Jawaban benar: <b>'+tg.ok+'</b> dari '+D+(tg.skip?' (dilewati: '+tg.skip+')':'')+'</p><p>'+(D&&tg.ok*2>=D?"MasyaAllah, hebat!":"Yuk, coba lagi!")+'</p><button class="btn big" id="tagain">🔁 Main lagi</button><button class="btn ghost" data-go="tebak">← Ganti jenis</button></div>'}
+ const q=tg.qs[tg.i],dn=q.pick>=0,x=q.x,ayat='<div class="ar" lang="ar" dir="rtl" style="margin:6px 0">';
+ h+='<div class="card"><div class="row sp"><b>Soal '+(tg.i+1)+'/'+N+'</b><span>⭐ '+tg.score+' · ✅ '+tg.ok+'</span></div>';
+ if(q.type==="awal")h+='<p style="text-align:center"><b>Potongan awal ayat ini dari surat apa?</b></p>'+ayat+esc(q.sn)+' …</div>';
+ else if(q.type==="next")h+='<p style="text-align:center"><b>Apa ayat berikutnya?</b></p>'+ayat+esc(x.t)+'</div>';
+ else h+='<p style="text-align:center"><b>Dengarkan ayat ini. Dari surat apa?</b></p><div style="text-align:center"><button class="btn lav" id="thear">🔊 Putar</button> <button class="btn ghost" id="thear2">🔁 Ulangi</button></div>'+(dn?'':'<p style="text-align:center;color:var(--mut);font-size:14px">Audio tidak terdengar? <button class="btn ghost" id="tskip">Lewati soal</button></p>');
+ h+=q.os.map((o,i)=>'<button class="opt'+(dn&&o.ok?" good":dn&&i===q.pick?" bad":"")+'" data-t="'+i+'" '+(dn?"disabled":"")+(o.ar?'>':' style="direction:ltr;font-family:inherit;font-size:20px;line-height:1.5">')+(dn&&o.ok?"✅ ":dn&&i===q.pick?"❌ ":"")+esc(o.l)+'</button>').join("");
+ if(dn){const ok=q.os[q.pick].ok;h+='<div class="'+(ok?"msg":"warn")+'">'+q.msg+(ok?"":" Jawaban yang benar ditandai ✅.")+'<br>Surat '+esc(SU[x.n-78].name)+' ayat '+(q.type==="next"?x.a+1:x.a)+'</div>'+(q.type==="audio"?ayat+esc(x.t)+'</div>':q.type==="awal"?ayat+esc(x.t)+'</div>':'')+'<button class="btn big" id="tnext">'+(tg.i+1<N?"Lanjut ➜":"Lihat hasil ➜")+'</button>'}
+ return h+'</div>'}
+/* ---------- doa harianku ---------- */
+const DK=[["bangun","Doa bangun tidur","🌅"],["tidur","Doa sebelum tidur","🌙"],["makan1","Doa sebelum makan","🍽️"],["makan2","Doa sesudah makan","🥛"],["kmasuk","Doa masuk kamar mandi","🚿"],["kkeluar","Doa keluar kamar mandi","🚪"],["rmasuk","Doa masuk rumah","🏠"],["rkeluar","Doa keluar rumah","👟"],["ortu","Doa untuk kedua orang tua","💐"],["belajar1","Doa sebelum belajar","📚"],["belajar2","Doa sesudah belajar","✏️"],["safar","Doa bepergian","🚗"]];
+/* Doa hanya dari rujukan Al-Qur’an dan hadis yang dicocokkan dengan beberapa sumber. Tiap doa memuat sumber dan perbedaan redaksi bila ada. Audio (au) sengaja kosong sampai ada sumber audio yang diizinkan. */
+const doaNote='<p style="color:var(--mut);font-size:13px">Catatan: teks Arab dicocokkan dengan beberapa sumber (sunnah.com, HadeethEnc, NU Online, IslamQA, dan lainnya), tetapi belum ditinjau ustadz atau ustadzah. Mohon dicek bersama guru. Redaksi populer yang rujukan hadisnya belum terverifikasi sengaja tidak dimasukkan dan disebut pada “Perbedaan redaksi”.</p>';
+const DOA={
+bangun:[{t:"Doa bangun tidur",ar:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",lat:"Alhamdulillāhil-ladzī aḥyānā ba‘da mā amātanā wa ilaihin-nusyūr.",id:"Segala puji bagi Allah yang telah menghidupkan kami sesudah mematikan kami (tidur), dan kepada-Nya kami dikembalikan.",src:"HR. Al-Bukhari no. 6312 dan 6314 (dari Hudzaifah); juga Muslim no. 2711. Teks Arab dicocokkan dengan sunnah.com.",v:"Sebagian situs menulis kata “الَّذِي” dengan harakat yang keliru; teks di sini mengikuti sunnah.com."}],
+tidur:[{t:"Doa sebelum tidur",ar:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",lat:"Bismikallāhumma amūtu wa aḥyā.",id:"Dengan nama-Mu, ya Allah, aku mati (tidur) dan aku hidup (bangun).",src:"HR. Al-Bukhari no. 6324 (dari Hudzaifah).",v:"Redaksi lain dalam hadis: “اللَّهُمَّ بِاسْمِكَ أَحْيَا وَبِاسْمِكَ أَمُوتُ” (HR. Muslim no. 2711) dan “اللَّهُمَّ بِاسْمِكَ أَحْيَا وَأَمُوتُ” (HR. Al-Bukhari no. 7394)."}],
+makan1:[{t:"Doa sebelum makan",ar:"بِسْمِ اللَّهِ",lat:"Bismillāh.",id:"Dengan nama Allah.",src:"Perintah menyebut nama Allah sebelum makan: HR. Abu Dawud no. 3767 dan At-Tirmidzi no. 1858 (dari ‘Aisyah); At-Tirmidzi menilai hasan sahih.",v:"Jika lupa di awal: “بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ” (Bismillāhi awwalahu wa ākhirahu: dengan nama Allah pada awal dan akhirnya), hadis yang sama. Doa “Allāhumma bārik lanā fīmā razaqtanā wa qinā ‘adzāban-nār” banyak dibaca, tetapi rujukan hadisnya tidak ditemukan pada sumber yang diperiksa, sehingga tidak dimasukkan."}],
+makan2:[{t:"Doa sesudah makan",ar:"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ",lat:"Alḥamdulillāhil-ladzī aṭ‘amanā wa saqānā wa ja‘alanā muslimīn.",id:"Segala puji bagi Allah yang telah memberi kami makan dan minum, serta menjadikan kami orang-orang Muslim.",src:"HR. Abu Dawud no. 3850 dan At-Tirmidzi no. 3457 (dari Abu Sa‘id Al-Khudri).",v:"Sebagian sumber menulis “وَجَعَلَنَا مِنَ الْمُسْلِمِينَ”. Ada pula redaksi lain yang lebih panjang (Alhamdulillāhil-ladzī aṭ‘amanī hādzā wa razaqanīhi min ghairi ḥaulin minnī wa lā quwwah) yang disebut diriwayatkan Abu Dawud, At-Tirmidzi, dan Ibnu Majah."}],
+kmasuk:[{t:"Doa masuk kamar mandi",ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",lat:"Allāhumma innī a‘ūdzu bika minal-khubutsi wal-khabā’its.",id:"Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan.",src:"HR. Al-Bukhari no. 142 dan Muslim no. 375 (dari Anas bin Malik).",v:"Sebagian sumber menambahkan “بِسْمِ اللَّهِ” di awalnya; di sini mengikuti redaksi Al-Bukhari dan Muslim."}],
+kkeluar:[{t:"Doa keluar kamar mandi",ar:"غُفْرَانَكَ",lat:"Ghufrānak.",id:"Aku memohon ampunan-Mu (ya Allah).",src:"HR. Abu Dawud no. 30, At-Tirmidzi no. 7, dan Ibnu Majah no. 300 (dari ‘Aisyah); dinilai sahih (HadeethEnc).",v:"Banyak sumber menambahkan “الْحَمْدُ لِلَّهِ الَّذِي أَذْهَبَ عَنِّي الْأَذَى وَعَافَانِي”. Derajat tambahan itu tidak terverifikasi pada sumber yang diperiksa, sehingga tidak dimasukkan."}],
+rmasuk:[{t:"Doa masuk rumah",ar:"بِسْمِ اللَّهِ\nالسَّلَامُ عَلَيْكُمْ",lat:"Bismillāh. Assalāmu‘alaikum.",id:"Dengan nama Allah. Semoga keselamatan tercurah untuk kalian.",src:"Menyebut nama Allah saat masuk rumah: HR. Muslim no. 2018 (dari Jabir bin ‘Abdillah). Memberi salam saat masuk rumah: sesuai penjelasan IslamQA no. 222875.",v:"Doa populer “Allāhumma innī as’aluka khairal-mawlaji…” diriwayatkan Abu Dawud no. 5096 lewat Syuraikh bin ‘Ubaid dari Abu Malik Al-Asy‘ari. Derajatnya tidak terverifikasi pada sumber yang diperiksa, sehingga tidak dimasukkan."}],
+rkeluar:[{t:"Doa keluar rumah",ar:"بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",lat:"Bismillāhi tawakkaltu ‘alallāhi, wa lā ḥaula wa lā quwwata illā billāh.",id:"Dengan nama Allah, aku bertawakal kepada Allah. Tidak ada daya dan kekuatan kecuali dengan (pertolongan) Allah.",src:"HR. Abu Dawud no. 5095 dan At-Tirmidzi no. 3426 (dari Anas bin Malik); At-Tirmidzi menilai hasan sahih.",v:""}],
+ortu:[{t:"Doa untuk kedua orang tua",ar:"رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",lat:"Rabbighfir lī wa li wālidayya warḥamhumā kamā rabbayānī shaghīrā.",id:"Tuhanku, ampunilah diriku dan kedua orang tuaku, sayangilah mereka sebagaimana mereka menyayangiku di waktu aku kecil.",src:"Teks dan terjemah dari NU Online (quran.nu.or.id), yang merujuk kitab Maslakul Akhyar. Unsur doanya terdapat dalam QS. Nuh: 28 dan QS. Al-Isra’: 24 (mohon dicek di mushaf).",v:"Buku doa Kemenag (dikutip iNews) menulis awalnya “اللَّهُمَّ” (Allāhumma) sebagai ganti “رَبِّ”."}],
+belajar1:[{t:"Doa sebelum belajar",ar:"رَبِّ زِدْنِي عِلْمًا",lat:"Rabbi zidnī ‘ilmā.",id:"Ya Rabbku, tambahkanlah kepadaku ilmu pengetahuan.",src:"QS. Thaha: 114 (bagian akhir ayat).",v:"Doa yang lebih panjang “Allāhumma infa‘nī bimā ‘allamtanī…” juga populer, tetapi rujukan lengkapnya belum diperiksa, sehingga tidak dimasukkan."}],
+belajar2:[{t:"Doa sesudah belajar (penutup majelis)",ar:"سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",lat:"Subḥānakallāhumma wa biḥamdika, asyhadu an lā ilāha illā anta, astaghfiruka wa atūbu ilaik.",id:"Maha Suci Engkau, ya Allah, dan dengan memuji-Mu. Aku bersaksi bahwa tidak ada Tuhan selain Engkau. Aku memohon ampun dan bertobat kepada-Mu.",src:"Doa penutup majelis (kafaratul majlis): HR. At-Tirmidzi no. 3433 (hasan sahih) dan Abu Dawud no. 4859. Catatan: doa khusus “sesudah belajar” tidak ditemukan pada sumber yang diperiksa; doa ini dibaca saat selesai suatu majelis, termasuk majelis ilmu.",v:"Buku doa Kemenag (dikutip Detik) menulis “سُبْحَانَكَ اللَّهُمَّ رَبِّي وَبِحَمْدِكَ لَا إِلَهَ إِلَّا أَنْتَ …”."}],
+safar:[{t:"Doa bepergian (naik kendaraan)",ar:"اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ\nسُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ",lat:"Allāhu akbar (3 kali).\nSubḥānal-ladzī sakhkhara lanā hādzā wa mā kunnā lahū muqrinīn, wa innā ilā rabbinā lamunqalibūn.",id:"Allah Maha Besar (3 kali). Maha Suci (Allah) yang telah menundukkan semua ini bagi kami padahal kami sebelumnya tidak mampu menguasainya, dan sesungguhnya kami akan kembali kepada Tuhan kami.",src:"QS. Az-Zukhruf: 13–14, dibaca Nabi setelah bertakbir tiga kali saat naik kendaraan: HR. Muslim (dari Ibnu ‘Umar). Terjemah ayat mengikuti NU Online.",v:"Riwayat Muslim juga memuat doa lanjutan yang lebih panjang (Allāhumma innā nas’aluka fī safarinā hādzal-birra wat-taqwā…); tidak dimasukkan agar singkat untuk anak."}]};
+function doa(){let h='<div class="row sp"><h2>🕊️ Doa Harianku</h2><button class="btn ghost" data-go="home">← Beranda</button></div>'+kidBar();
+ const c=P.c&&DK.find(d=>d[0]===P.c);
+ if(!c)return h+'<p style="color:var(--mut)">Pilih doa yang ingin dibaca atau dihafal.</p><div class="grid">'+DK.map(d=>'<button class="plot" data-dc="'+d[0]+'" style="font-size:32px">'+d[2]+'<small style="font-size:14px">'+esc(d[1])+'</small></button>').join("")+'</div>'+doaNote;
+ h+='<div class="row sp"><h3>'+c[2]+' '+esc(c[1])+'</h3><button class="btn ghost" data-go="doa">← Daftar doa</button></div>';
+ const L=DOA[c[0]]||[];
+ if(!L.length)return h+'<div class="card">Teks doa ini belum tersedia. Teks hanya dimasukkan setelah diverifikasi dari sumber tepercaya, tidak dibuat sendiri oleh aplikasi.</div>';
+ return h+L.map((d,i)=>'<div class="card"><h3 style="text-align:center">'+esc(d.t)+'</h3><div class="ar" lang="ar" dir="rtl" style="white-space:pre-line;font-size:clamp(28px,7.5vw,38px)">'+esc(d.ar)+'</div><div style="text-align:center;white-space:pre-line"><i>'+esc(d.lat)+'</i></div><p style="text-align:center;font-size:18px">'+esc(d.id)+'</p>'+(d.au?'<div style="text-align:center"><button class="btn lav" data-da="'+i+'" data-ac="play">▶ Putar</button><button class="btn ghost" data-da="'+i+'" data-ac="pause">⏸ Jeda</button><button class="btn ghost" data-da="'+i+'" data-ac="rep">🔁 Ulangi</button></div>':'<div style="text-align:center;color:var(--mut);font-size:14px">🔈 Audio belum tersedia</div>')+'<div style="color:var(--mut);font-size:13px;margin-top:8px">Sumber: '+esc(d.src)+'</div>'+(d.v?'<div style="color:var(--mut);font-size:13px;margin-top:4px">Perbedaan redaksi: '+esc(d.v)+'</div>':'')+'</div>').join("")+doaNote}
+/* ---------- skor tersimpan per anak ---------- */
+function catat(j,o){const k=kid();if(!k)return;const L=k.skor=k.skor||[];L.push(Object.assign({j,d:today(),t:Date.now()},o));if(L.length>200)k.skor=L.slice(-200);save()}
+function skorKartu(k,j){const L=(k.skor||[]).filter(x=>x.j===j).slice(-5).reverse();if(!L.length)return '<div class="card" style="color:var(--mut)">Belum ada skor. Ayo main!</div>';
+ const ms=m=>({campur:"Campur",awal:"Awal ayat",next:"Ayat berikutnya",audio:"Audio"})[m]||m;
+ return '<div class="card"><h3>Skor terakhir</h3><table>'+L.map(x=>'<tr><td>'+fdate(x.d)+'</td><td>'+(j==="sambung"?esc(SU[x.n-78].name)+' · '+esc(x.lv):ms(x.m))+'</td><td>'+(j==="sambung"?'✅ '+x.s+'/'+x.t:'⭐ '+x.s+' · ✅ '+x.b+'/'+x.t)+'</td></tr>').join("")+'</table></div>'}
+function tSelesai(){if(tg.i>=tg.qs.length&&!tg.rec){tg.rec=1;catat("tebak",{m:tmSel,s:tg.score,b:tg.ok,t:tg.qs.length-tg.skip})}}
+/* ---------- ilustrasi taman (tanpa manusia) ---------- */
+const arNum=y=>String(y).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+function scene(sc){const n=sc==="malam",cl=(x,y,s)=>'<g fill="#fff" opacity=".92" transform="translate('+x+' '+y+') scale('+s+')"><ellipse cx="30" cy="20" rx="30" ry="14"/><ellipse cx="55" cy="15" rx="22" ry="12"/><ellipse cx="9" cy="22" rx="14" ry="9"/></g>',
+ fl=(x,y,c)=>'<g transform="translate('+x+' '+y+')"><rect x="-1.5" y="0" width="3" height="22" rx="1.5" fill="#8fb58a"/>'+[0,72,144,216,288].map(a=>'<ellipse cx="0" cy="-12" rx="4.5" ry="6.5" fill="'+c+'" transform="rotate('+a+' 0 -5)"/>').join("")+'<circle cx="0" cy="-5" r="4" fill="#f7e7a6"/></g>',
+ tr=x=>'<g transform="translate('+x+' 70)"><rect x="-5" y="22" width="10" height="42" rx="4" fill="#d9bfa3"/><circle cx="0" cy="14" r="26" fill="#b7cfb0"/><circle cx="-18" cy="28" r="16" fill="#a9c6a2"/><circle cx="18" cy="28" r="16" fill="#a9c6a2"/></g>',
+ bf='<g transform="translate(228 64)"><ellipse cx="-8" cy="-4" rx="9" ry="6" fill="#f4c9d4" transform="rotate(-25 -8 -4)"/><ellipse cx="8" cy="-4" rx="9" ry="6" fill="#d9cdf0" transform="rotate(25 8 -4)"/><ellipse cx="-6" cy="4" rx="6" ry="4" fill="#f4c9d4"/><ellipse cx="6" cy="4" rx="6" ry="4" fill="#d9cdf0"/><rect x="-1" y="-6" width="2" height="14" rx="1" fill="#8a7a6a"/></g>';
+ return '<svg viewBox="0 0 320 150" width="100%" role="img" aria-label="Ilustrasi taman" style="border-radius:22px;display:block;margin:8px 0"><rect width="320" height="150" fill="'+(n?"#d9cdf0":"#fbf1d6")+'"/>'+(n?'<circle cx="262" cy="34" r="16" fill="#fff6c9"/><circle cx="270" cy="30" r="14" fill="#d9cdf0"/><g fill="#f7e7a6"><circle cx="40" cy="26" r="2"/><circle cx="110" cy="18" r="2.5"/><circle cx="170" cy="40" r="2"/><circle cx="215" cy="20" r="2"/></g>':'<circle cx="270" cy="34" r="18" fill="#f7e7a6"/>')+cl(30,18,.9)+cl(150,36,.7)+(sc==="hujan"?'<g stroke="#b9c9e8" stroke-width="2" stroke-linecap="round"><path d="M40 58v8M60 66v8M85 58v8M130 78v8M155 70v8M175 82v8"/></g>':'')+'<ellipse cx="160" cy="150" rx="230" ry="46" fill="#cfe3c8"/>'+tr(70)+tr(270)+fl(130,106,"#f4c9d4")+fl(160,112,"#d9cdf0")+fl(190,106,"#f7e7a6")+fl(105,118,"#d9cdf0")+fl(215,118,"#f4c9d4")+(n?'':bf)+'</svg>'}
+/* ---------- kisah dari al-qur'an ---------- */
+const KS=[
+{id:"fil",n:105,a:"1–5",r:[[1,5]],e:"🐦",t:"Burung-burung penjaga Ka’bah",sc:"siang",f:"Dulu ada pasukan besar yang membawa gajah. Mereka ingin menghancurkan Ka’bah. Allah mengirim burung-burung yang datang berbondong-bondong. Burung-burung itu melempari pasukan itu dengan batu kecil dari tanah yang keras. Pasukan itu gagal, dan Ka’bah selamat.",p:"Allah Mahakuat. Allah bisa menolong dengan cara yang tidak kita sangka.",c:"Ada bunga kecil yang takut pada angin besar. Ia ingat bahwa Allah Mahakuat. Angin pun berlalu, dan bunga kecil itu tetap berdiri sambil tersenyum."},
+{id:"ikhlas",n:112,a:"1–4",r:[[1,4]],e:"🌼",t:"Allah Yang Maha Esa",sc:"siang",f:"Surat ini menjelaskan siapa Allah. Allah itu Esa, hanya satu. Allah tempat kita meminta dan bergantung. Allah tidak punya anak dan tidak dilahirkan. Tidak ada yang setara dengan Allah.",p:"Kita hanya menyembah Allah dan meminta tolong hanya kepada Allah.",c:"Matahari menyinari semua bunga di taman. Bunga-bunga tahu, yang menciptakan matahari adalah Allah, Tuhan Yang Esa."},
+{id:"kausar",n:108,a:"1–3",r:[[1,3]],e:"🍎",t:"Nikmat yang banyak",sc:"siang",f:"Allah memberi Nabi Muhammad ﷺ nikmat yang sangat banyak, disebut Al-Kautsar. Karena itu Allah memerintahkan untuk shalat karena Allah dan berkurban, yaitu berbagi dengan sesama.",p:"Kalau Allah memberi banyak nikmat, kita bersyukur dengan shalat dan senang berbagi.",c:"Sebuah pohon berbuah banyak sekali. Pohon itu menjatuhkan buahnya supaya burung dan kelinci ikut makan. Semua senang."},
+{id:"duha",n:93,a:"3–5",r:[[3,5]],e:"🌅",t:"Allah tidak meninggalkanmu",sc:"malam",f:"Ayat-ayat ini menenangkan hati Nabi Muhammad ﷺ. Allah berfirman bahwa Tuhanmu tidak meninggalkanmu dan tidak membencimu. Yang akan datang lebih baik, dan Allah akan memberi karunia sampai engkau merasa puas.",p:"Allah selalu sayang dan dekat dengan kita, juga saat kita sedih.",c:"Malam terasa gelap dan sepi. Bintang kecil tahu bahwa pagi pasti datang. Matahari terbit, dan taman menjadi hangat."},
+{id:"zalzalah",n:99,a:"7–8",r:[[7,8]],e:"🌱",t:"Kebaikan sekecil apa pun",sc:"hujan",f:"Siapa yang berbuat baik sekecil biji debu pun akan melihat balasannya. Begitu juga perbuatan buruk, walau kecil. Allah Maha Melihat semua yang kita kerjakan.",p:"Jangan meremehkan kebaikan kecil, seperti senyum, berbagi, dan membantu.",c:"Setetes air menyirami sebutir biji kecil. Biji itu tumbuh menjadi bunga yang cantik. Setetes air kecil ternyata sangat berarti."},
+{id:"maun",n:107,a:"1–3",r:[[1,3]],e:"🌻",t:"Sayang kepada yang membutuhkan",sc:"siang",f:"Surat ini mengajarkan bahwa orang yang beriman menyayangi anak yatim dan orang miskin, serta mau memberi makan. Menghardik anak yatim dan tidak peduli pada orang miskin adalah perbuatan yang tidak disukai Allah.",p:"Sayangi yang kesusahan dan senang berbagi makanan.",c:"Bunga yang besar melindungi bunga yang kecil dari panas dengan daunnya, dan membagi embunnya."},
+{id:"syarh",n:94,a:"5–6",r:[[5,6]],e:"🦋",t:"Sesudah sulit ada mudah",sc:"siang",f:"Allah berjanji bahwa bersama kesulitan ada kemudahan. Kalimat ini disebut dua kali supaya hati kita yakin dan tenang.",p:"Kalau sedang sulit, sabar dan berdoa. Pertolongan Allah dekat.",c:"Kupu-kupu kecil sulit keluar dari kepompongnya. Ia terus berusaha dengan sabar. Lalu sayapnya terbuka, dan ia terbang ke taman."},
+{id:"naba",n:78,a:"6–16",r:[[6,16]],e:"🌳",t:"Hadiah dari alam",sc:"hujan",f:"Allah mengingatkan nikmat alam: bumi sebagai hamparan, gunung seperti pasak, tidur untuk istirahat, malam untuk beristirahat dan siang untuk mencari rezeki, matahari yang terang, serta hujan dari awan yang menumbuhkan biji-bijian, tumbuhan, dan kebun yang rimbun.",p:"Alam adalah hadiah dari Allah. Kita bersyukur dan ikut menjaganya.",c:"Awan membawa hujan ke taman. Bunga-bunga minum dan mekar, lalu mengirim wangi harum sebagai ucapan terima kasih."},
+{id:"ghasyiyah",n:88,a:"17–20",r:[[17,20]],e:"⛰️",t:"Ayo perhatikan ciptaan Allah",sc:"siang",f:"Allah mengajak kita memperhatikan ciptaan-Nya: unta yang diciptakan, langit yang ditinggikan, gunung yang ditegakkan, dan bumi yang dihamparkan.",p:"Kalau kita memperhatikan alam, kita jadi kenal kebesaran Allah.",c:"Awan kecil memandang ke bawah. Ia melihat gunung, taman, dan bunga. “Subhanallah,” bisik awan."},
+{id:"syams",n:91,a:"1–4 dan 9–10",r:[[1,4],[9,10]],e:"☀️",t:"Hati yang bersih",sc:"siang",f:"Allah bersumpah dengan matahari, bulan, siang, dan malam, yang semuanya tanda kebesaran-Nya. Lalu Allah mengajarkan bahwa orang yang menyucikan jiwanya akan beruntung, dan yang mengotorinya akan rugi.",p:"Rawat hati kita supaya bersih: jujur, sabar, dan baik.",c:"Taman perlu disiram dan dibersihkan dari rumput liar supaya bunganya mekar. Hati kita juga perlu dirawat."},
+{id:"alaq",n:96,a:"1–5",r:[[1,5]],e:"📖",t:"Bacalah!",sc:"malam",f:"Ini ayat-ayat pertama yang Allah turunkan kepada Nabi Muhammad ﷺ. Allah memerintahkan untuk membaca dengan menyebut nama Tuhan yang menciptakan. Allah mengajar manusia dengan pena dan mengajarkan apa yang belum diketahuinya.",p:"Belajar dan membaca itu mulia. Mulailah dengan menyebut nama Allah.",c:"Burung kecil belajar terbang sedikit demi sedikit. Setiap hari ia belajar hal baru, dan akhirnya ia terbang tinggi."},
+{id:"tin",n:95,a:"4",r:[[4]],e:"🌿",t:"Ciptaan yang sebaik-baiknya",sc:"siang",f:"Allah menciptakan manusia dalam bentuk yang sebaik-baiknya.",p:"Kita bersyukur atas tubuh dan akal dari Allah, dan menjaganya dengan baik.",c:"Setiap bunga punya warna dan bentuk yang berbeda. Semuanya indah dengan caranya sendiri."}];
+function kisah(){let h='<div class="row sp"><h2>📖 Kisah dari Al-Qur’an</h2><button class="btn ghost" data-go="home">← Beranda</button></div>'+kidBar();
+ const s=P.k&&KS.find(x=>x.id===P.k),nt='<p style="color:var(--mut);font-size:13px">Catatan: penjelasan disusun dari makna ayat dan penjelasan umum tafsir, dan belum ditinjau ustadz atau ustadzah. Mohon dicocokkan dengan tafsir tepercaya (misalnya Tafsir Kemenag) atau guru Anda. “Cerita ilustratif” adalah cerita khayalan, bukan kejadian dalam Al-Qur’an.</p>';
+ if(!s)return h+scene("siang")+'<p style="color:var(--mut)">Pilih kisah untuk dibaca bersama.</p><div class="grid">'+KS.map(x=>'<button class="plot" data-ks="'+x.id+'" style="font-size:36px">'+x.e+'<small style="font-size:14px">'+esc(x.t)+'<br>'+esc(SU[x.n-78].name)+' : '+x.a+'</small></button>').join("")+'</div>'+nt;
+ const tg2=(bg,fg,tx)=>'<span style="display:inline-block;padding:4px 12px;border-radius:14px;font-weight:700;font-size:14px;background:'+bg+';color:'+fg+'">'+tx+'</span>',
+ ab=!P.show?'<button class="btn lav" id="kview">📖 Lihat ayatnya</button>':(T[s.n]?s.r.map(r=>Array.from({length:r[r.length-1]-r[0]+1},(_,i)=>r[0]+i).map(y=>'<div class="ar" lang="ar" dir="rtl" style="font-size:clamp(26px,7vw,34px)">'+esc(T[s.n].ar[y-1])+' <span class="an">'+arNum(y)+'</span></div><div style="text-align:center;color:var(--mut);font-size:14px">'+esc(T[s.n].id[y-1])+'</div>').join("")).join(""):'<div class="warn">'+(TERR?'Ayat belum dapat dimuat ('+esc(TERR)+'). ':'Memuat ayat… ')+'<button class="btn" id="kview">🔄 Coba lagi</button></div>');
+ return h+'<div class="row sp"><h3>'+s.e+' '+esc(s.t)+'</h3><button class="btn ghost" data-go="kisah">← Daftar kisah</button></div>'+scene(s.sc)+
+ '<div class="card">'+tg2("var(--sage)","#26371f","📘 Penjelasan dari tafsir")+'<p style="font-size:19px;line-height:1.7">'+esc(s.f)+'</p><p style="color:var(--mut);font-size:14px">Dasar ayat: Surat '+esc(SU[s.n-78].name)+' ayat '+s.a+'</p>'+ab+'</div>'+
+ '<div class="card" style="background:var(--yel);color:#59490a">'+tg2("#fff6c9","#59490a","🌟 Pesan untuk kita")+'<p style="font-size:19px;line-height:1.7">'+esc(s.p)+'</p></div>'+
+ '<div class="card" style="background:var(--lav);color:#3b2d5e">'+tg2("#f0eafb","#3b2d5e","🦋 Cerita ilustratif (khayalan, bukan kejadian dalam Al-Qur’an)")+'<p style="font-size:19px;line-height:1.7">'+esc(s.c)+'</p></div>'+nt}
+/* ---------- pwa: pasang ke layar utama + pembaruan aman ---------- */
+let dip=null,swNew=null,swUpd=false;
+const standalone=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+function swBanner(){if(document.querySelector("#swb"))return;document.body.insertAdjacentHTML("beforeend",'<div id="swb" role="status" style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;background:#d9cdf0;color:#3b2d5e;border-radius:18px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 4px 16px rgba(0,0,0,.18)"><span>🌿 Versi baru Kebun Hafalanku tersedia.</span><span style="display:flex;gap:8px"><button class="btn" id="swup" style="min-height:44px;padding:6px 16px">Perbarui</button><button class="btn ghost" id="swno" style="min-height:44px;padding:6px 12px">Nanti</button></span></div>');
+ document.querySelector("#swup").onclick=()=>{swUpd=true;if(swNew)swNew.postMessage({type:"SKIP_WAITING"})};document.querySelector("#swno").onclick=()=>document.querySelector("#swb").remove()}
+(function(){try{
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e;pwSet(0);try{draw()}catch(x){}});
+ addEventListener("appinstalled",()=>{dip=null;pwSet(1);try{toast("Kebun Hafalanku terpasang 🎉");draw()}catch(x){}});
+ if(window.claude||!("serviceWorker" in navigator)||!/^https?:$/.test(location.protocol))return;
+ const sw=navigator.serviceWorker;
+ sw.addEventListener("controllerchange",()=>{if(swUpd)location.reload()});
+ addEventListener("load",()=>{sw.register("sw.js",{updateViaCache:"none"}).then(r=>{const w=x=>{swNew=x;swBanner()};if(r.waiting&&sw.controller)w(r.waiting);r.addEventListener("updatefound",()=>{const n=r.installing;if(n)n.addEventListener("statechange",()=>{if(n.state==="installed"&&sw.controller)w(n)})})}).catch(()=>{})})
+}catch(e){}})();
+/* ---------- tombol & panduan pasang untuk customer ---------- */
+const PWK="kh-pwa-terpasang";
+const pwFlag=()=>{try{return localStorage.getItem(PWK)==="1"}catch(e){return false}};
+const pwSet=v=>{try{v?localStorage.setItem(PWK,"1"):localStorage.removeItem(PWK)}catch(e){}};
+function pwEnv(){const u=navigator.userAgent||"";
+ if(/FBAN|FBAV|Instagram|TikTok|Line\/|MicroMessenger|Snapchat|Twitter|; wv\)/i.test(u))return "inapp";
+ if(/iPhone|iPad|iPod/i.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return "ios";
+ if(/Android/i.test(u))return /SamsungBrowser|Firefox|EdgA|OPR\//i.test(u)?"other":"chrome";
+ return "other"}
+function pwCard(){if(window.claude||standalone()||(pwFlag()&&!dip))return "";
+ return '<section class="h-pwa pwa-card"><div class="pe" aria-hidden="true">🌷</div><div class="pt"><b>Pasang di layar utama</b><span>Buka Kebun Hafalanku langsung dari ikon di HP, seperti aplikasi biasa.</span></div><button class="pwa-btn" id="pwa-go">🌷 Pasang Kebun Hafalanku</button></section>'}
+let pwTab=null;
+function pwSteps(t){const L=a=>a.map((x,i)=>'<div class="pwa-step"><div class="n">'+(i+1)+'</div><div>'+x+'</div></div>').join("");
+ if(t==="ios")return L(['Buka link ini di <b>Safari</b>.','Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas) di bagian bawah layar.','Gulir lalu pilih <b>Tambah ke Layar Utama</b>.','Ketuk <b>Tambah</b> di pojok kanan atas.','Ikon 🌷 Kebun Hafalanku muncul di layar utama. Ketuk untuk membuka.']);
+ if(t==="other")return L(['Sebaiknya buka link ini di <b>Chrome</b> agar pemasangan paling mudah.','Jika tetap di browser ini, ketuk <b>menu</b> browser (titik tiga ⋮ atau garis tiga ≡).','Cari <b>Instal aplikasi</b>, <b>Tambahkan ke layar utama</b>, atau <b>Tambahkan halaman ke</b> lalu <b>Layar utama</b>.','Ketuk <b>Tambahkan</b> atau <b>Instal</b>.','Ikon 🌷 Kebun Hafalanku muncul di layar utama.']);
+ return L(['Pastikan link ini terbuka di <b>Chrome</b>. Jika terbuka dari WhatsApp atau Instagram, ketuk ⋮ lalu <b>Buka di Chrome</b>.','Ketuk <b>⋮</b> (tiga titik) di pojok kanan atas Chrome.','Pilih <b>Instal aplikasi</b> (atau <b>Tambahkan ke layar utama</b>).','Ketuk <b>Instal</b>, lalu <b>Tambahkan</b> jika diminta.','Ikon 🌷 Kebun Hafalanku muncul di layar utama. Ketuk untuk membuka.'])}
+function pwOpen(t){const old=document.querySelector("#pwo");if(old)old.remove();const env=pwEnv();pwTab=t||pwTab||(env==="ios"?"ios":env==="other"?"other":"chrome");
+ const tabs=[["chrome","Android Chrome"],["ios","iPhone"],["other","Browser lain"]].map(x=>'<button class="btn '+(pwTab===x[0]?"sel":"ghost")+'" data-pt="'+x[0]+'" style="min-height:44px;padding:6px 12px">'+x[1]+'</button>').join("");
+ document.body.insertAdjacentHTML("beforeend",'<div id="pwo" class="pwa-ov" role="dialog" aria-modal="true" aria-label="Panduan memasang Kebun Hafalanku"><div class="pwa-sheet"><div class="row sp"><h2 style="margin:0">🌷 Cara memasang</h2><button class="btn ghost" id="pwx" aria-label="Tutup" style="min-height:44px">✕</button></div>'+(env==="inapp"?'<div class="warn" style="margin:8px 0">Kamu membuka dari aplikasi lain (misalnya WhatsApp atau Instagram). Buka dulu di <b>Chrome</b>: ketuk ⋮ lalu <b>Buka di Chrome</b>.</div>':'')+'<div class="row" style="margin:8px 0">'+tabs+'</div>'+pwSteps(pwTab)+(pwTab==="chrome"?'<p style="font-size:13px;color:#6b7a66">Tidak ada pilihan Instal? Pastikan Chrome sudah versi terbaru dan bukan mode Samaran (Incognito).</p>':'')+'<button class="btn ghost" id="pwdone" style="margin-top:6px;width:100%">Sudah terpasang, sembunyikan tombol</button></div></div>');
+ const o=document.querySelector("#pwo");o.onclick=e=>{if(e.target===o)o.remove()};document.querySelector("#pwx").onclick=()=>o.remove();
+ document.querySelector("#pwdone").onclick=()=>{pwSet(1);o.remove();try{draw()}catch(e){}};
+ o.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>pwOpen(b.dataset.pt))}
+/* ---------- cadangan data (pindah ke aplikasi terpasang / perangkat lain) ---------- */
+function cadanganKartu(){return '<div class="card"><h3>Cadangan data</h3><p style="color:var(--mut)">Salin kode cadangan untuk memindahkan progres ke perangkat lain atau ke aplikasi yang dipasang. PIN tidak ikut disalin.</p><button class="btn lav" id="bk-show">Tampilkan kode cadangan</button><textarea id="bk-box" rows="5" style="width:100%;margin-top:8px;font-size:12px" placeholder="Kode cadangan muncul di sini. Untuk memulihkan, tempel kode di sini."></textarea><button class="btn ghost" id="bk-restore" style="margin-top:6px">Pulihkan dari kode</button><div id="bk-msg" style="margin-top:6px"></div></div>'}
+/* ---------- kejadian ---------- */
+function bind(){const A=$("#app");
+ A.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{S.cur=b.dataset.c;save();view==="surah"||go(view,view==="parent"?P:{})});
+ A.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const v=b.dataset.go;if(v==="surah"){sess=null;const n=+b.dataset.n;go("surah",{n});getText(n).then(()=>{if(view==="surah"&&P.n===n)draw()})}else go(v,v==="parent"?{ok:P.ok,tab:P.tab,n:P.n}:v==="setoran"?{ok:view==="parent"?P.ok:0}:{})});
+ A.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{A.querySelectorAll("[data-e]").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");b.parentNode.dataset.v=b.dataset.e});
+ const ks=A.querySelector("#ksave");if(ks)ks.onclick=()=>{const w=ks.parentNode,nm=w.querySelector("#kn").value.trim();if(!nm){toast("Isi nama dulu ya");return}const e=(w.querySelector(".sel[data-e]")||{dataset:{e:EMO[0]}}).dataset.e;
+  if(ks.dataset.id){const k=S.kids.find(q=>q.id===ks.dataset.id);k.name=nm;k.emo=e}else{const k=mk(nm,e);S.kids.push(k);S.cur=k.id}save();draw()};
+ const kd=A.querySelector("#kdel");if(kd)kd.onclick=()=>{if(confirm("Hapus profil "+kid().name+" beserta seluruh hafalannya?")){S.kids=S.kids.filter(q=>q.id!==S.cur);S.cur=S.kids[0]&&S.kids[0].id;save();if(!S.kids.length)P={};draw()}};
+ const po=A.querySelector("#pinok");if(po)po.onclick=()=>{const v=$("#pin").value;if(!/^\d{4}$/.test(v)){const e=$("#perr");e.style.display="block";e.textContent="PIN harus 4 angka.";return}const dst=()=>view==="setoran"?go("setoran",{ok:1,n:P.n}):go("parent",{ok:1});if(!S.pin){S.pin=v;save();dst()}else if(S.pin===v)dst();else{const e=$("#perr");e.style.display="block";e.textContent="PIN salah."}};
+ const dg=A.querySelector("#diag");if(dg)dg.onclick=()=>{dg.disabled=true;runDiag($("#dout")).then(()=>dg.disabled=false)};
+ const cp=A.querySelector("#chpin");if(cp)cp.onclick=()=>{const v=prompt("PIN baru (4 angka):");if(/^\d{4}$/.test(v||"")){S.pin=v;save();toast("PIN diganti")}};
+ A.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>go("parent",{ok:1,tab:b.dataset.tab,n:P.n}));
+ const cs=A.querySelector("#cs");if(cs)cs.onchange=()=>go("parent",{ok:1,tab:"konfirmasi",n:+cs.value});
+ A.querySelectorAll("[data-ay]").forEach(b=>b.onclick=()=>{const k=kid(),n=P.n||78,a=+b.dataset.ay,o=k.ay[n]=k.ay[n]||{},old=o[a]||0,nv=(old+1)%3;o[a]=nv;if(nv===2)toast("⭐ Bintang untuk ayat "+a+"!");save();draw()});
+ const ah=A.querySelector("#allh");if(ah)ah.onclick=()=>{const k=kid(),n=P.n||78,o=k.ay[n]=k.ay[n]||{};for(let a=1;a<=SU[n-78].c;a++)o[a]=2;toast("🌸 Bunga mekar!");save();draw()};
+  const sg=A.querySelector("#sgo");if(sg)sg.onclick=()=>{const k=kid(),n=+$("#ss").value;if(!(k.dr&&k.dr.n===n))k.dr={n,r:{},t:Date.now()};save();go("setoran",{n,ok:P.ok});getText(n).then(()=>{if(view==="setoran"&&P.n===n)draw()})};
+  A.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const k=kid();if(!k.dr||!P.ok)return;k.dr.r[b.dataset.a]=b.dataset.g;save();const y=scrollY;draw();scrollTo(0,y)});
+  const bf=(id,fn)=>{const e=A.querySelector("#"+id);if(e)e.onclick=fn};
+  bf("sfin",()=>{P.fin=1;draw();scrollTo(0,0)});bf("sback",()=>{P.fin=0;draw()});bf("sok1",()=>simpanSetoran(0));bf("sok2",()=>simpanSetoran(1));
+  bf("sreload",()=>{getText(P.n).then(()=>{if(view==="setoran")draw()});draw()});
+  A.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{lvSel=b.dataset.lv;draw()});
+  const mg=A.querySelector("#mgo");if(mg)mg.onclick=()=>{const n=+$("#ms").value;gm=null;go("sambung",{n});getText(n).then(()=>{if(view==="sambung"&&P.n===n)draw()})};
+  A.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const q=gm&&gm.qs[gm.i];if(!q||q.pick>=0)return;q.pick=+b.dataset.o;if(q.os[q.pick].ok)gm.score++;const y=scrollY;draw();scrollTo(0,y)});
+  bf("mnext",()=>{gm.i++;if(gm.i>=gm.qs.length&&!gm.rec){gm.rec=1;catat("sambung",{n:gm.n,lv:gm.lv,s:gm.score,t:gm.qs.length})}draw();scrollTo(0,0)});bf("magain",()=>{gm=null;draw();scrollTo(0,0)});
+  bf("mreload",()=>{getText(P.n).then(()=>{if(view==="sambung")draw()});draw()});
+  bf("mhear",()=>{const q=gm.qs[gm.i];stopS();au.src=url(P.n,q.s);au.play().catch(()=>{})});
+    A.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{tmSel=b.dataset.tm;draw()});
+  bf("tgo",()=>{tg=null;go("tebak",{on:1});getJuz().then(()=>{if(view==="tebak"&&P.on)draw()})});
+  A.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const q=tg&&tg.qs[tg.i];if(!q||q.pick>=0)return;q.pick=+b.dataset.t;const ok=q.os[q.pick].ok;if(ok){tg.ok++;tg.score+=10}q.msg=rnd(ok?TOK:TNO);stopS();const y=scrollY;draw();scrollTo(0,y)});
+  bf("tnext",()=>{tg.i++;tSelesai();draw();scrollTo(0,0)});bf("tagain",()=>{tg=null;draw();scrollTo(0,0)});
+  bf("treload",()=>{getJuz().then(()=>{if(view==="tebak")draw()});draw()});
+  const th=()=>{const q=tg.qs[tg.i];stopS();au.src=tUrl(q.x.n,q.x.a);au.onerror=()=>toast("Audio belum dapat diputar");au.play().catch(()=>toast("Audio belum dapat diputar"))};
+  bf("thear",th);bf("thear2",th);bf("tskip",()=>{stopS();tg.qs[tg.i].skip=1;tg.skip++;tg.i++;tSelesai();draw()});
+  A.querySelectorAll("[data-dc]").forEach(b=>b.onclick=()=>go("doa",{c:b.dataset.dc}));
+  A.querySelectorAll("[data-da]").forEach(b=>b.onclick=()=>{const d=(DOA[P.c]||[])[+b.dataset.da];if(!d||!d.au)return;const ac=b.dataset.ac;if(ac==="pause"){au.pause();return}if(ac==="rep"){stopS();au.src=d.au}else if(au.src.indexOf(d.au)<0){stopS();au.src=d.au}au.onerror=()=>toast("Audio belum dapat diputar");au.play().catch(()=>toast("Audio belum dapat diputar"))});
+    A.querySelectorAll("[data-ks]").forEach(b=>b.onclick=()=>{go("kisah",{k:b.dataset.ks});scrollTo(0,0)});
+  bf("kview",()=>{const s=KS.find(x=>x.id===P.k);P.show=1;getText(s.n).then(()=>{if(view==="kisah")draw()});draw()});
+    bf("pwa-go",async()=>{if(dip){const e=dip;dip=null;try{e.prompt();const r=await e.userChoice;if(r&&r.outcome==="accepted"){pwSet(1);toast("Memasang Kebun Hafalanku… 🌷")}}catch(x){pwOpen()}try{draw()}catch(x){}}else pwOpen()});
+  const bs=A.querySelector("#bk-show");if(bs)bs.onclick=()=>{const t=$("#bk-box");t.value=JSON.stringify(Object.assign({},S,{pin:undefined}));t.select();$("#bk-msg").textContent="Kode siap disalin. Simpan di tempat aman."};
+  const br=A.querySelector("#bk-restore");if(br){let arm=0;br.onclick=()=>{const m=$("#bk-msg");try{const d=JSON.parse($("#bk-box").value);if(!d||!Array.isArray(d.kids)||!d.kids.length||d.kids.some(x=>!x||!x.id||!x.name||typeof x.ay!=="object"))throw 0;if(!arm){arm=1;br.textContent="Ketuk lagi untuk MENIMPA data perangkat ini";m.textContent="Data anak di perangkat ini akan diganti oleh kode cadangan.";return}S.kids=d.kids;S.cur=d.kids.some(x=>x.id===d.cur)?d.cur:d.kids[0].id;save();toast("Data dipulihkan");go("home",{})}catch(e){arm=0;m.textContent="Kode cadangan tidak valid."}}}
+  if(view!=="surah")return;const k=kid(),x=sess;
+ A.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{k.set.mode=b.dataset.mode;save();draw()});
+ A.querySelectorAll("[data-pause]").forEach(b=>b.onclick=()=>{k.set.pause=+b.dataset.pause;save();draw()});
+ A.querySelectorAll("[data-rep]").forEach(b=>b.onclick=()=>{x.rep=+b.dataset.rep;k.set.rep=x.rep;save();draw()});
+ A.querySelectorAll("[data-scope]").forEach(b=>b.onclick=()=>{x.scope=b.dataset.scope;draw()});
+ const sa=A.querySelector("#selA");if(sa)sa.onchange=()=>{stopS();x.a=+sa.value;x.phase="idle";x.msg=CHEER[0];draw()};
+ const rl=A.querySelector("#reload");if(rl)rl.onclick=()=>{getText(P.n).then(draw);draw()};
+ const f=(id,fn)=>{const e=A.querySelector("#"+id);if(e)e.onclick=fn};
+ f("start",()=>{x.round=0;x.a=x.scope==="ayat"?x.a:(x.scope==="surat"&&x.phase==="idle"?x.a:1);if(!T[P.n]){toast("Teks belum termuat");return}playAyah()});
+ f("play",()=>{if(x.phase==="listen"){au.pause();x.phase="idle";clearTimeout(timer);draw()}else{x.round=x.round>=x.rep?0:x.round;playAyah()}});
+ f("again",()=>playAyah());
+ f("nxt",()=>{const m=SU[P.n-78].c;if(x.a<m){x.a++;playAyah()}});
+ f("prev",()=>{if(x.a>1){x.a--;playAyah()}});
+ f("cont",()=>next());
+}
+(async()=>{await load();if(S.kids.length&&!kid())S.cur=S.kids[0].id;draw()})();
+</script></body></html>

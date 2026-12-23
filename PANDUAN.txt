@@ -1,0 +1,36 @@
+KEBUN HAFALANKU - PAKET PWA UNTUK PEMILIK PRODUK
+(Customer TIDAK perlu mengunduh apa pun. Customer hanya menerima LINK.)
+
+ISI PAKET
+  index.html, manifest.webmanifest, sw.js, _headers, icons/ (192, 512, maskable, apple-touch-icon, icon.svg)
+  Unggah SEMUA isi folder ini ke hosting. Jangan ubah nama atau lokasi berkas.
+
+LANGKAH PEMILIK
+1. Ekstrak zip. Unggah ISI folder (bukan zip-nya) ke hosting HTTPS di akar situs:
+   - Netlify: app.netlify.com/drop, seret folder.   - Cloudflare Pages: Direct Upload.   - GitHub Pages: unggah ke repositori, aktifkan Pages.
+   Ketiganya memberi HTTPS otomatis. Domain sendiri (mis. kebun.namaanda.com) boleh ditambahkan di hosting.
+2. Buka link di Chrome Android. Tunggu beberapa detik, lalu cek tombol "Pasang Kebun Hafalanku" di beranda.
+3. Tekan tombol. Chrome menampilkan dialog pasang. Setujui, lalu cek ikon dan nama di layar utama.
+4. Buka dari ikon: tombol pasang tidak muncul lagi (mode standalone).
+5. Cek teknis (opsional, di komputer): Chrome > F12 > Application > Manifest (tanpa galat), Service Workers (activated).
+6. Kirim LINK ke customer. Jangan kirim zip.
+
+AGAR INSTALASI BERFUNGSI
+- Wajib HTTPS. Buka lewat https:// , bukan file:// dan bukan pratinjau WhatsApp.
+- manifest.webmanifest, sw.js, dan folder icons harus berada satu folder dengan index.html.
+- Dialog pasang otomatis (beforeinstallprompt) hanya ada di Chrome/Edge/Samsung Internet Android. Di iPhone Safari, Firefox,
+  atau saat link dibuka dari WhatsApp/Instagram, tombol menampilkan panduan langkah-demi-langkah.
+- Chrome kadang menunda dialog setelah customer menolak beberapa kali. Tombol tetap membuka panduan manual.
+- Mode Samaran (Incognito) tidak bisa memasang aplikasi.
+
+MENGGANTI IKON DENGAN LOGO RESMI
+  Ganti icons/icon-192.png (192x192), icons/icon-512.png (512x512), icons/maskable-512.png (512x512, gambar utama di tengah 80%),
+  icons/apple-touch-icon.png (180x180) dengan nama yang sama.
+
+MEMPERBARUI APLIKASI
+  Ganti index.html, lalu naikkan VERSI di sw.js (kebun-v2 -> kebun-v3), unggah ulang. Customer melihat tombol "Perbarui".
+
+DATA CUSTOMER
+  Progres tiap customer tersimpan di peramban perangkat mereka sendiri (terpisah antar customer), bukan di database online.
+  Jika customer menghapus data peramban atau ganti HP, data hilang kecuali dipindahkan lewat
+  Panel Orang Tua > Profil > Cadangan data. Link tidak dilindungi login: siapa pun yang tahu link bisa membuka.
